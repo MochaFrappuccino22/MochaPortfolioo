@@ -13,7 +13,7 @@ window.portfolioProjects = [
     certificate: {
   title: 'Galactic Problem Solver',
   description: 'NASA Space Apps Challenge participation certificate',
-  image: 'certificate_jeremae_2026_n_a_s_a_space_apps_challenge.png',
+  image: 'certificate_jeremae_2026__n_a_s_a__space__apps__challenge.png',
   alt: 'Galactic Problem Solver participation certificate',
 },
   },
