@@ -10,12 +10,6 @@ window.portfolioProjects = [
     details: 'CrewSignal includes a demo profile with simulated readings. The Android and Windows apps also support local records and report exports.',
     tags: ['TypeScript', 'React Native', 'Tauri'],
     repository: 'https://github.com/silentshiro-g1thub/crewsignal-spaceapps',
-    certificate: {
-      title: 'Galactic Problem Solver',
-      description: 'NASA Space Apps Challenge participation certificate · November 14–15, 2026',
-      image: 'space-apps-certificate.jpg',
-      alt: 'Galactic Problem Solver certificate presented to Jeremae Gain Tan by the 2026 NASA Space Apps Challenge.',
-    },
   },
   {
     title: 'ApruBa',

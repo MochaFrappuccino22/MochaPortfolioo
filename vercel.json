@@ -1,10 +1,1 @@
-{
-  "outputDirectory": ".",
-  "framework": null,
-  "rewrites": [
-    {
-      "source": "/resume",
-      "destination": "/resume/index.html"
-    }
-  ]
-}
+{"framework":null,"outputDirectory":".","trailingSlash":true,"rewrites":[{"source":"/resume/","destination":"/resume/index.html"}]}
