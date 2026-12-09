@@ -11,11 +11,11 @@ window.portfolioProjects = [
     tags: ['TypeScript', 'React Native', 'Tauri'],
     repository: 'https://github.com/silentshiro-g1thub/crewsignal-spaceapps',
     certificate: {
-  title: 'Galactic Problem Solver',
-  description: 'NASA Space Apps Challenge participation certificate',
-  image: 'space-apps-certificate-public.jpg',
-  alt: 'Galactic Problem Solver participation certificate',
-},
+      title: 'Galactic Problem Solver',
+      description: 'NASA Space Apps Challenge participation certificate · November 14–15, 2026 · Redacted preview',
+      image: 'space-apps-certificate-public.png',
+      alt: 'Galactic Problem Solver participation certificate with the recipient name covered',
+    },
   },
   {
     title: 'ApruBa',

@@ -32,6 +32,7 @@ function openProject(project, button) {
     links.append(link);
   }
   const certificate = dialog.querySelector('#certificate');
+  certificate.hidden = !project.certificate;
   if (project.certificate) {
     const { title, description, image, alt } = project.certificate;
     certificate.querySelector('h3').textContent = title;
