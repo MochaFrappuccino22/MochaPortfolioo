@@ -4,79 +4,89 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10111b">
-  <meta name="description" content="Computer Science portfolio of Jeremae Gain Tan, a first-year student at Quezon City University.">
-  <title>MochaFrappuccino Portfolio</title>
+  <meta name="description" content="Résumé and contact information for Jeremae Gain Tan, a Computer Science student at Quezon City University.">
+  <title>Résumé &amp; Contact · MochaFrappuccino Portfolio</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%238ef0bd' d='M6 1h4v5h5v4h-5v5H6v-5H1V6h5z'/%3E%3Cpath fill='%2310111b' d='M7 7h2v2H7z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="projects.js" defer></script>
-  <script src="art.js" defer></script>
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="resume.css">
+  <script src="resume.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="shell bar">
-      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">✦</span><span class="brand-name">MochaFrappuccino <span>Portfolio</span></span></a>
-      <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="resume/">Résumé</a></nav>
+      <a class="brand" href="../"><span class="brand-icon" aria-hidden="true">✦</span><span class="brand-name">MochaFrappuccino <span>Portfolio</span></span></a>
+      <nav aria-label="Main navigation"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="./" aria-current="page">Résumé</a></nav>
     </div>
   </header>
 
-  <main class="shell" id="main">
-    <section class="hero" aria-labelledby="welcome">
-      <canvas id="landscape" width="400" height="188" aria-hidden="true"></canvas>
-      <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span> COMPUTER SCIENCE · YEAR 01</p>
-        <h1 id="welcome">Hello,<br><span>World!</span></h1>
-        <p class="hero-intro">I’m <strong>Jeremae Gain Tan</strong>, a first-year Computer Science student at Quezon City University. This is where I share what I’ve built and what I’m learning along the way.</p>
-        <a class="primary" href="#projects"><span aria-hidden="true">▸</span> Explore projects</a>
-      </div>
-    </section>
-
-    <section class="projects" id="projects" aria-labelledby="project-heading">
-      <div class="section-head">
-        <h2 id="project-heading"><span class="section-icon" aria-hidden="true">▣</span> Project Log</h2>
-        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
-      </div>
-      <p id="filter-status" class="sr-only" role="status"></p>
-      <div class="project-grid" id="project-grid"></div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-heading">
-      <canvas id="avatar" width="48" height="48" aria-hidden="true"></canvas>
+  <main class="shell resume" id="main">
+    <header class="resume-intro">
       <div>
-        <h2 id="about-heading">About Me</h2>
-        <p>I’m in my first year of Computer Science at Quezon City University. I use this space to keep track of my projects and see how my work changes as I learn.</p>
-        <div class="about-contact" id="contact">
-          <h3>Contact</h3>
-          <div class="about-links">
-            <a class="details" href="mailto:tan.jeremaegain.urruita@gmail.com">tan.jeremaegain.urruita@gmail.com</a>
-            <a class="details" href="https://github.com/MochaFrappuccino22">GitHub profile</a>
-          </div>
-        </div>
+        <p class="eyebrow">RÉSUMÉ &amp; CONTACT</p>
+        <h1>Jeremae Gain Tan</h1>
+        <p>First-year Computer Science student at Quezon City University. I’m learning Java and have worked on student hackathon projects.</p>
       </div>
-    </section>
+      <button type="button" class="primary print-resume" hidden>Print / Save as PDF</button>
+    </header>
+
+    <div class="resume-grid">
+      <div class="resume-column">
+        <section class="resume-panel" aria-labelledby="education-heading">
+          <h2 id="education-heading"><span class="section-icon" aria-hidden="true">▣</span> Education</h2>
+          <article class="resume-education">
+            <h3>Quezon City University</h3>
+            <p class="resume-context">Computer Science · First year · Currently studying</p>
+          </article>
+          <article class="resume-education">
+            <h3>Corinthian College</h3>
+            <p class="resume-context">Senior High School · <time datetime="2024">2024</time>–<time datetime="2026">2026</time></p>
+            <p>Diploma · With Honors</p>
+          </article>
+          <article class="resume-education">
+            <h3>Lagro High School</h3>
+            <p class="resume-context">Junior High School · <time datetime="2020">2020</time>–<time datetime="2024">2024</time></p>
+            <p>With Honors</p>
+          </article>
+        </section>
+
+        <section class="resume-panel" aria-labelledby="experience-heading">
+          <h2 id="experience-heading"><span class="section-icon" aria-hidden="true">▣</span> Projects</h2>
+          <article class="resume-project">
+            <h3><a href="https://github.com/silentshiro-g1thub/ApruBa">ApruBa</a></h3>
+            <p class="resume-context">UI/UX Designer · <time datetime="2026-12-03">December 3, 2026</time></p>
+            <p>Designed as a team project for the CCS Summit Hackathon at Quezon City University. ApruBa helps faculty find available rooms and submit booking requests.</p>
+          </article>
+          <article class="resume-project">
+            <h3><a href="https://github.com/silentshiro-g1thub/crewsignal-spaceapps">CrewSignal</a></h3>
+            <p class="resume-context">Quality Assurance &amp; Bug Fixing · <time datetime="2026-11-14">November 14</time>–<time datetime="2026-11-15">15, 2026</time></p>
+            <p>My first project, built for the NASA Space Apps Challenge in Manila. CrewSignal lets users log and review wellness readings on Android and Windows.</p>
+          </article>
+        </section>
+      </div>
+
+      <div class="resume-column">
+        <section class="resume-panel" aria-labelledby="skills-heading">
+          <h2 id="skills-heading"><span class="section-icon" aria-hidden="true">▣</span> Technical Skills</h2>
+          <p class="resume-skill"><strong>Java</strong> <span class="tag">Beginner</span></p>
+        </section>
+
+        <section class="resume-panel" id="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading"><span class="section-icon" aria-hidden="true">✦</span> Contact</h2>
+          <dl class="resume-contact">
+            <dt>Email</dt>
+            <dd><a href="mailto:tan.jeremaegain.urruita@gmail.com">tan.jeremaegain.urruita@gmail.com</a></dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/MochaFrappuccino22">@MochaFrappuccino22</a></dd>
+          </dl>
+        </section>
+      </div>
+    </div>
   </main>
 
   <footer class="shell footer"><span>MochaFrappuccino Portfolio</span><a href="#top">Back to top</a></footer>
-
-  <dialog id="project-dialog" aria-labelledby="dialog-title">
-    <form method="dialog"><button class="close" aria-label="Close project details">×</button></form>
-    <p class="dialog-category" id="dialog-category"></p>
-    <h2 id="dialog-title"></h2>
-    <p class="card-date" id="dialog-date"></p>
-    <p class="card-role" id="dialog-role"></p>
-    <p id="dialog-description"></p>
-    <div class="tags" id="dialog-tags"></div>
-    <div class="dialog-links" id="dialog-links"></div>
-    <section class="project-certificate" id="certificate" aria-labelledby="certificate-heading" hidden>
-      <h3 id="certificate-heading"></h3>
-      <p id="certificate-description"></p>
-      <img width="1056" height="816" alt="">
-      <a class="details">View full certificate</a>
-    </section>
-  </dialog>
 </body>
 </html>
