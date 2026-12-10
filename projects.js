@@ -47,7 +47,7 @@ window.portfolioProjects = [
     role: 'UI/UX Designer',
     illustration: 'planner',
     summary: 'A room availability and booking request system designed for Quezon City University.',
-    details: 'Our CCS Summit hackathon project helps faculty check which rooms are free and send booking requests to the right approver. It also accounts for scheduled classes and maintenance when checking availability.',
+    details: 'ApruBa is a mobile application built for the CCS Summit Hackathon. It helps faculty check which rooms are free and send booking requests to the right approver. It also accounts for scheduled classes and maintenance when checking availability.',
     tags: ['PostgreSQL', 'Room Scheduling'],
     repository: 'https://github.com/silentshiro-g1thub/ApruBa',
     screenshots: [
