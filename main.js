@@ -123,11 +123,19 @@ dialog.addEventListener('close', () => opener?.focus());
 render('All');
 
 const arrivalUrl = new URL(location.href);
-if (arrivalUrl.searchParams.get('from') === 'resume' && (!arrivalUrl.hash || arrivalUrl.hash === '#projects')) {
+const arrivingFromResume = arrivalUrl.searchParams.get('from') === 'resume'
+  && (!arrivalUrl.hash || arrivalUrl.hash === '#projects');
+
+if (arrivingFromResume) {
   document.querySelector('#projects').scrollIntoView({ block: 'start' });
   arrivalUrl.searchParams.delete('from');
-  arrivalUrl.hash = 'projects';
+  arrivalUrl.hash = '';
   history.replaceState(history.state, '', arrivalUrl);
+} else if (!arrivalUrl.hash) {
+  history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted && !location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, { once: true });
 }
 
 function openCertificateLink() {
