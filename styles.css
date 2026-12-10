@@ -178,7 +178,13 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
 .project-shot-link:hover { border-color: var(--mint); }
 .project-shot-image { display: block; width: 100%; height: auto; }
 .project-shot-caption { margin-top: 6px; color: var(--muted); font-size: .875rem; }
-@media (max-width: 540px) { .project-gallery-grid { grid-template-columns: 1fr; } }
+.project-gallery-portrait .project-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-gallery-portrait .project-shot:first-child { grid-column: auto; }
+.project-gallery-portrait .project-shot-image { aspect-ratio: 9 / 20; object-fit: contain; }
+@media (max-width: 540px) {
+  .project-gallery-grid { grid-template-columns: 1fr; }
+  .project-gallery-portrait .project-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .project-certificate p { color: var(--muted); margin-bottom: 14px; }
 .project-certificate img { display: block; width: 100%; height: auto; border: 1px solid #56516a; }
 .project-certificate .details { display: inline-block; margin-top: 9px; }

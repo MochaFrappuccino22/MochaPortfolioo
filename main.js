@@ -18,6 +18,8 @@ function showTags(container, tags) {
 function showScreenshots(screenshots = []) {
   const gallery = dialog.querySelector('.project-gallery');
   gallery.hidden = screenshots.length === 0;
+  const [firstScreenshot] = screenshots;
+  gallery.classList.toggle('project-gallery-portrait', firstScreenshot?.height > firstScreenshot?.width);
   gallery.querySelector('.project-gallery-grid').replaceChildren(...screenshots.map(screenshot => {
     const figure = element('figure', 'project-shot');
     const link = element('a', 'project-shot-link');
