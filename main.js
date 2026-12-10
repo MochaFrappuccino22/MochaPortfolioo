@@ -100,11 +100,10 @@ dialog.addEventListener('close', () => opener?.focus());
 render('All');
 
 const arrivalUrl = new URL(location.href);
-if (arrivalUrl.hash === '#projects' && arrivalUrl.searchParams.get('from') === 'resume') {
-  const projectLog = document.querySelector('#projects');
-  projectLog.scrollIntoView({ behavior: 'instant', block: 'start' });
-  projectLog.classList.add('projects-from-resume');
+if (arrivalUrl.searchParams.get('from') === 'resume' && (!arrivalUrl.hash || arrivalUrl.hash === '#projects')) {
+  document.querySelector('#projects').scrollIntoView({ block: 'start' });
   arrivalUrl.searchParams.delete('from');
+  arrivalUrl.hash = 'projects';
   history.replaceState(history.state, '', arrivalUrl);
 }
 
