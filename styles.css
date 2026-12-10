@@ -43,26 +43,45 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
 .hero h1 span { color: var(--mint); text-shadow: 4px 5px #284d49; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  body::before {
+  body::before,
+  body::after {
     content: '';
     position: fixed;
-    inset: 0;
+    inset-inline: 0;
+    height: 58%;
     z-index: 10;
     pointer-events: none;
+    clip-path: polygon(0 0, 100% 0, 100% 87%, 86% 87%, 86% 91%, 72% 91%, 72% 95%, 58% 95%, 58% 100%, 42% 100%, 42% 96%, 28% 96%, 28% 92%, 14% 92%, 14% 88%, 0 88%);
     background:
-      repeating-linear-gradient(90deg, #96f1bd1a 0 1px, transparent 1px 16px),
-      repeating-linear-gradient(#96f1bd1a 0 1px, transparent 1px 16px),
-      #161627;
-    border-bottom: 3px solid var(--mint);
-    animation: site-startup-scan 650ms steps(16, end) both;
+      linear-gradient(to bottom, transparent 80%, var(--shutter-accent) 80% 81%, transparent 81% 84%, var(--shutter-accent) 84% 85%, transparent 85%),
+      repeating-linear-gradient(90deg, #b8affa24 0 1px, transparent 1px 18px),
+      repeating-linear-gradient(#b8affa24 0 1px, transparent 1px 18px),
+      linear-gradient(140deg, #111326, #292145);
+    animation: site-encounter-shutter 820ms steps(8, end) both;
   }
 
-  body:focus-within::before { content: none; }
+  body::before {
+    top: 0;
+    --shutter-direction: -1;
+    --shutter-rotation: 0deg;
+    --shutter-accent: var(--mint);
+  }
+
+  body::after {
+    bottom: 0;
+    --shutter-direction: 1;
+    --shutter-rotation: 180deg;
+    --shutter-accent: var(--violet);
+  }
+
+  body:focus-within::before,
+  body:focus-within::after { content: none; }
 }
 
-@keyframes site-startup-scan {
-  from { transform: translateY(0); }
-  to { transform: translateY(-101%); visibility: hidden; }
+@keyframes site-encounter-shutter {
+  from { transform: translateY(calc(var(--shutter-direction) * 42%)) rotate(var(--shutter-rotation)); }
+  28%, 40% { transform: translateY(0) rotate(var(--shutter-rotation)); }
+  to { transform: translateY(calc(var(--shutter-direction) * 101%)) rotate(var(--shutter-rotation)); visibility: hidden; }
 }
 
 .hero-intro { max-width: 420px; color: #d0cde4; }
