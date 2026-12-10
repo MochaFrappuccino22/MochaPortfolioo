@@ -42,34 +42,27 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
 .hero h1 { font: 400 clamp(2.2rem, 6vw, 4.75rem)/1.38 var(--pixel); margin: 25px 0 14px; letter-spacing: -.045em; text-shadow: 4px 5px #241e37; }
 .hero h1 span { color: var(--mint); text-shadow: 4px 5px #284d49; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero::after {
+@media screen and (prefers-reduced-motion: no-preference) {
+  body::before {
     content: '';
-    position: absolute;
+    position: fixed;
     inset: 0;
-    z-index: 1;
+    z-index: 10;
     pointer-events: none;
     background:
       repeating-linear-gradient(90deg, #96f1bd1a 0 1px, transparent 1px 16px),
       repeating-linear-gradient(#96f1bd1a 0 1px, transparent 1px 16px),
       #161627;
     border-bottom: 3px solid var(--mint);
-    animation: hero-startup-scan 650ms steps(16, end) both;
+    animation: site-startup-scan 650ms steps(16, end) both;
   }
 
-  .hero h1 {
-    animation: hero-startup-title 400ms steps(6, end) 180ms both;
-  }
+  body:focus-within::before { content: none; }
 }
 
-@keyframes hero-startup-scan {
+@keyframes site-startup-scan {
   from { transform: translateY(0); }
   to { transform: translateY(-101%); visibility: hidden; }
-}
-
-@keyframes hero-startup-title {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .hero-intro { max-width: 420px; color: #d0cde4; }
