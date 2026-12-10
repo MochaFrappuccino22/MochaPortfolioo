@@ -75,7 +75,24 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
   }
 
   body:focus-within::before,
-  body:focus-within::after { content: none; }
+  body:focus-within::after,
+  body:has(#projects:target, #certificate:target, #project-dialog[open])::before,
+  body:has(#projects:target, #certificate:target, #project-dialog[open])::after {
+    visibility: hidden !important;
+  }
+
+  #projects:target .section-head {
+    animation: project-log-reveal 420ms steps(7, end) 120ms both;
+  }
+
+  #projects:target .project-grid {
+    animation: project-log-reveal 420ms steps(7, end) 200ms both;
+  }
+}
+
+@keyframes project-log-reveal {
+  from { opacity: .7; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes site-encounter-shutter {
