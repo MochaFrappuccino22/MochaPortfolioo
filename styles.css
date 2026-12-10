@@ -47,13 +47,13 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
   body::after {
     content: '';
     position: fixed;
-    inset-block: 0;
-    width: 58%;
+    inset-inline: 0;
+    height: 58%;
     z-index: 10;
     pointer-events: none;
-    clip-path: polygon(0 0, 87% 0, 87% 14%, 91% 14%, 91% 28%, 95% 28%, 95% 42%, 100% 42%, 100% 58%, 96% 58%, 96% 72%, 92% 72%, 92% 86%, 88% 86%, 88% 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 87%, 86% 87%, 86% 91%, 72% 91%, 72% 95%, 58% 95%, 58% 100%, 42% 100%, 42% 96%, 28% 96%, 28% 92%, 14% 92%, 14% 88%, 0 88%);
     background:
-      linear-gradient(to right, transparent 80%, var(--shutter-accent) 80% 81%, transparent 81% 84%, var(--shutter-accent) 84% 85%, transparent 85%),
+      linear-gradient(to bottom, transparent 80%, var(--shutter-accent) 80% 81%, transparent 81% 84%, var(--shutter-accent) 84% 85%, transparent 85%),
       repeating-linear-gradient(90deg, #b8affa24 0 1px, transparent 1px 18px),
       repeating-linear-gradient(#b8affa24 0 1px, transparent 1px 18px),
       linear-gradient(140deg, #111326, #292145);
@@ -61,14 +61,14 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
   }
 
   body::before {
-    left: 0;
+    top: 0;
     --shutter-direction: -1;
     --shutter-rotation: 0deg;
     --shutter-accent: var(--mint);
   }
 
   body::after {
-    right: 0;
+    bottom: 0;
     --shutter-direction: 1;
     --shutter-rotation: 180deg;
     --shutter-accent: var(--violet);
@@ -83,9 +83,9 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
 }
 
 @keyframes site-encounter-shutter {
-  from { transform: translateX(calc(var(--shutter-direction) * 70%)) rotate(var(--shutter-rotation)); }
-  35%, 52% { transform: translateX(0) rotate(var(--shutter-rotation)); }
-  to { transform: translateX(calc(var(--shutter-direction) * 101%)) rotate(var(--shutter-rotation)); visibility: hidden; }
+  from { transform: translateY(calc(var(--shutter-direction) * 70%)) rotate(var(--shutter-rotation)); }
+  35%, 52% { transform: translateY(0) rotate(var(--shutter-rotation)); }
+  to { transform: translateY(calc(var(--shutter-direction) * 101%)) rotate(var(--shutter-rotation)); visibility: hidden; }
 }
 
 .hero-intro { max-width: 420px; color: #d0cde4; }
