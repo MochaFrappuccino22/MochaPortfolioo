@@ -81,20 +81,6 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
     visibility: hidden !important;
   }
 
-  .project-log-entering .section-head {
-    --project-enter-offset: -10px;
-    animation: project-log-reveal 350ms steps(7, end) 60ms backwards;
-  }
-
-  .project-log-entering .project-grid {
-    --project-enter-offset: 24px;
-    animation: project-log-reveal 420ms steps(7, end) 140ms backwards;
-  }
-}
-
-@keyframes project-log-reveal {
-  from { opacity: .55; transform: translateY(var(--project-enter-offset)); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes site-encounter-shutter {
@@ -154,6 +140,15 @@ h3 { font: 700 1.2rem/1.45 var(--mono); margin: 5px 0; }
 dialog { position: fixed; width: min(540px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 30px; color: var(--text); background: var(--panel); border: 2px solid #60577e; box-shadow: 6px 6px #090a10; }
 dialog:has(.project-certificate:not([hidden])) { width: min(680px, calc(100% - 32px)); }
 dialog::backdrop { background: #080914d9; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #project-dialog[open] { animation: project-detail-open 220ms ease-out; }
+}
+
+@keyframes project-detail-open {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 dialog h2 { margin: 9px 0 14px; }
 dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
 .dialog-category { padding-right: 28px; }

@@ -1,6 +1,4 @@
 const projects = window.portfolioProjects;
-const projectLog = document.querySelector('#projects');
-const projectLogHeader = projectLog.querySelector('.section-head');
 const grid = document.querySelector('#project-grid');
 const filters = document.querySelector('#filters');
 const dialog = document.querySelector('#project-dialog');
@@ -19,8 +17,6 @@ function showTags(container, tags) {
 
 function openProject(project, button) {
   opener = button;
-  projectLogVisibility.disconnect();
-  projectLog.classList.remove('project-log-entering');
   dialog.querySelector('#dialog-category').textContent = project.category;
   dialog.querySelector('#dialog-title').textContent = project.title;
   dialog.querySelector('#dialog-date').textContent = project.date ?? '';
@@ -110,38 +106,5 @@ function openCertificateLink() {
   }
 }
 
-const projectLogVisibility = new IntersectionObserver(([entry], observer) => {
-  if (location.hash !== '#projects' || dialog.open || entry.intersectionRatio < 0.5) return;
-  observer.disconnect();
-  projectLog.classList.add('project-log-entering');
-}, { threshold: 0.5 });
-
-function updateProjectLogEntrance() {
-  projectLogVisibility.disconnect();
-  projectLog.classList.remove('project-log-entering');
-  if (location.hash === '#projects' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    projectLogVisibility.observe(projectLogHeader);
-  }
-}
-
-grid.addEventListener('animationend', event => {
-  if (event.target === grid && event.animationName === 'project-log-reveal') {
-    projectLog.classList.remove('project-log-entering');
-  }
-});
-
-for (const link of document.querySelectorAll('a[href="#projects"]')) {
-  link.addEventListener('click', () => {
-    if (location.hash === '#projects') updateProjectLogEntrance();
-  });
-}
-
-window.addEventListener('hashchange', () => {
-  updateProjectLogEntrance();
-  openCertificateLink();
-});
-window.addEventListener('pageshow', event => {
-  if (event.persisted) updateProjectLogEntrance();
-});
-updateProjectLogEntrance();
+window.addEventListener('hashchange', openCertificateLink);
 openCertificateLink();
