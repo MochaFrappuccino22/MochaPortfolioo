@@ -177,7 +177,7 @@ html:has(#site-start[open]) { overflow: hidden; }
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: clamp(18px, 5vw, 44px);
+  padding: clamp(10px, 2.5vw, 32px);
   overflow: auto;
   overscroll-behavior: contain;
   border: 0;
@@ -189,7 +189,7 @@ html:has(#site-start[open]) { overflow: hidden; }
 }
 
 .start-card {
-  width: min(100%, 880px);
+  width: min(100%, 1080px);
   border: 3px solid #7061a2;
   background: #100f20;
   box-shadow: 6px 6px #090912, 0 0 0 4px #262341;
@@ -219,7 +219,7 @@ html:has(#site-start[open]) { overflow: hidden; }
   top: 15%;
   left: 6%;
   width: 54%;
-  font: 400 clamp(.6rem, 3.8vw, 2.65rem)/1.37 var(--pixel);
+  font: 400 clamp(.65rem, 4vw, 3.2rem)/1.37 var(--pixel);
   letter-spacing: -.065em;
 }
 
