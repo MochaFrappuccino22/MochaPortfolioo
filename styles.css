@@ -140,9 +140,16 @@ h3 { font: 700 1.2rem/1.45 var(--mono); margin: 5px 0; }
 dialog { position: fixed; width: min(540px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 30px; color: var(--text); background: var(--panel); border: 2px solid #60577e; box-shadow: 6px 6px #090a10; }
 dialog:has(.project-certificate:not([hidden])) { width: min(680px, calc(100% - 32px)); }
 dialog::backdrop { background: #080914d9; }
+html:has(.projects-from-resume:target) { scroll-behavior: auto; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   #project-dialog[open] { animation: project-detail-open 220ms ease-out; }
+  .projects-from-resume { animation: projects-resume-arrival 720ms cubic-bezier(.2, .75, .25, 1) backwards; }
+}
+
+@keyframes projects-resume-arrival {
+  from { opacity: .3; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes project-detail-open {

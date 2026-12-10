@@ -99,6 +99,15 @@ if (categories.length > 1) {
 dialog.addEventListener('close', () => opener?.focus());
 render('All');
 
+const arrivalUrl = new URL(location.href);
+if (arrivalUrl.hash === '#projects' && arrivalUrl.searchParams.get('from') === 'resume') {
+  const projectLog = document.querySelector('#projects');
+  projectLog.scrollIntoView({ behavior: 'instant', block: 'start' });
+  projectLog.classList.add('projects-from-resume');
+  arrivalUrl.searchParams.delete('from');
+  history.replaceState(history.state, '', arrivalUrl);
+}
+
 function openCertificateLink() {
   if (location.hash === '#certificate' && !dialog.open) {
     if (!grid.querySelector('[data-has-certificate]')) render('All');
