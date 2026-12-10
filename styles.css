@@ -44,43 +44,73 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   body::before,
-  body::after {
+  body::after,
+  .projects-from-resume::before,
+  .projects-from-resume::after {
     content: '';
     position: fixed;
-    inset-inline: 0;
-    height: 58%;
     z-index: 10;
     pointer-events: none;
-    clip-path: polygon(0 0, 100% 0, 100% 87%, 86% 87%, 86% 91%, 72% 91%, 72% 95%, 58% 95%, 58% 100%, 42% 100%, 42% 96%, 28% 96%, 28% 92%, 14% 92%, 14% 88%, 0 88%);
     background:
-      linear-gradient(to bottom, transparent 80%, var(--shutter-accent) 80% 81%, transparent 81% 84%, var(--shutter-accent) 84% 85%, transparent 85%),
+      linear-gradient(var(--shutter-stripe-direction, to bottom), transparent 80%, var(--shutter-accent) 80% 81%, transparent 81% 84%, var(--shutter-accent) 84% 85%, transparent 85%),
       repeating-linear-gradient(90deg, #b8affa24 0 1px, transparent 1px 18px),
       repeating-linear-gradient(#b8affa24 0 1px, transparent 1px 18px),
       linear-gradient(140deg, #111326, #292145);
+  }
+
+  body::before,
+  body::after {
+    inset-inline: 0;
+    height: 58%;
+    clip-path: polygon(0 0, 100% 0, 100% 87%, 86% 87%, 86% 91%, 72% 91%, 72% 95%, 58% 95%, 58% 100%, 42% 100%, 42% 96%, 28% 96%, 28% 92%, 14% 92%, 14% 88%, 0 88%);
     animation: site-encounter-shutter 820ms steps(8, end) both;
   }
 
-  body::before {
-    top: 0;
+  body::before,
+  .projects-from-resume::before {
     --shutter-direction: -1;
     --shutter-rotation: 0deg;
     --shutter-accent: var(--mint);
   }
 
-  body::after {
-    bottom: 0;
+  body::after,
+  .projects-from-resume::after {
     --shutter-direction: 1;
     --shutter-rotation: 180deg;
     --shutter-accent: var(--violet);
   }
 
+  body::before { top: 0; }
+  body::after { bottom: 0; }
+
+  .projects-from-resume::before,
+  .projects-from-resume::after {
+    --shutter-stripe-direction: to right;
+    inset-block: 0;
+    width: 58%;
+    clip-path: polygon(0 0, 87% 0, 87% 14%, 91% 14%, 91% 28%, 95% 28%, 95% 42%, 100% 42%, 100% 58%, 96% 58%, 96% 72%, 92% 72%, 92% 86%, 88% 86%, 88% 100%, 0 100%);
+    animation: projects-resume-encounter 1800ms steps(12, end) both;
+  }
+
+  .projects-from-resume::before { left: 0; }
+  .projects-from-resume::after { right: 0; }
+
   body:focus-within::before,
   body:focus-within::after,
   body:has(#projects:target, #certificate:target, #project-dialog[open])::before,
-  body:has(#projects:target, #certificate:target, #project-dialog[open])::after {
+  body:has(#projects:target, #certificate:target, #project-dialog[open])::after,
+  .projects-from-resume:is(:not(:target), :focus-within)::before,
+  .projects-from-resume:is(:not(:target), :focus-within)::after,
+  body:has(#project-dialog[open]) .projects-from-resume::before,
+  body:has(#project-dialog[open]) .projects-from-resume::after {
     visibility: hidden !important;
   }
+}
 
+@keyframes projects-resume-encounter {
+  from { transform: translateX(calc(var(--shutter-direction) * 70%)) rotate(var(--shutter-rotation)); }
+  35%, 52% { transform: translateX(0) rotate(var(--shutter-rotation)); }
+  to { transform: translateX(calc(var(--shutter-direction) * 101%)) rotate(var(--shutter-rotation)); visibility: hidden; }
 }
 
 @keyframes site-encounter-shutter {
@@ -144,12 +174,6 @@ html:has(.projects-from-resume:target) { scroll-behavior: auto; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   #project-dialog[open] { animation: project-detail-open 220ms ease-out; }
-  .projects-from-resume { animation: projects-resume-arrival 1200ms cubic-bezier(.2, .75, .25, 1) backwards; }
-}
-
-@keyframes projects-resume-arrival {
-  from { opacity: .3; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes project-detail-open {
