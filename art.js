@@ -126,6 +126,47 @@
   sparkle(avatar, 39, 19, '#8bd4ba');
   person(avatar, 10, 8, 2);
 
+  const titleScene = document.querySelector('#title-scene').getContext('2d');
+  const titleSky = ['#243456', '#284a69', '#2f6880', '#3b8b8e', '#65a69a', '#9cbe9b'];
+  titleSky.forEach((color, index) => rect(titleScene, color, 0, index * 18, 256, 18));
+  for (let i = 0; i < 58; i++) {
+    rect(titleScene, '#c0d9b8', random(256), random(79), 1, 1);
+  }
+  for (const [x, y, width] of [[19, 29, 36], [107, 20, 32], [164, 26, 39], [213, 44, 34], [38, 53, 56]]) {
+    rect(titleScene, '#8ebaab', x, y, width, 2);
+    rect(titleScene, '#9dc4b1', x + 6, y - 2, width - 18, 2);
+  }
+  ridge(titleScene, '#4c507c', [[0, 87], [30, 68], [63, 86], [103, 59], [128, 79], [163, 56], [197, 84], [224, 65], [256, 81]], 112);
+  ridge(titleScene, '#343e66', [[0, 97], [39, 83], [78, 94], [113, 73], [150, 93], [183, 81], [220, 95], [256, 81]], 112);
+  ridge(titleScene, '#202a48', [[0, 104], [60, 97], [101, 101], [154, 93], [197, 99], [229, 95], [256, 102]], 112);
+  for (let i = 0; i < 40; i++) {
+    rect(titleScene, i % 3 ? '#566c79' : '#f2c888', random(256), 96 + random(15), 1 + random(3), 1);
+  }
+  [[157, 43], [218, 22], [236, 57], [247, 74], [156, 80]].forEach(([x, y]) => sparkle(titleScene, x, y, '#ffe2a4'));
+
+  // The cup mascot sits on the ridge beside the title.
+  const cup = [
+    [170, 101, 70, 4, '#151b32'], [179, 99, 53, 2, '#577a78'],
+    [183, 61, 37, 36, '#292039'], [187, 95, 29, 5, '#292039'],
+    [220, 68, 13, 20, '#292039'], [220, 71, 10, 14, '#ce7952'],
+    [220, 74, 7, 7, '#343e66'], [220, 81, 7, 4, '#8a4f58'],
+    [186, 66, 31, 25, '#e49963'], [188, 91, 27, 5, '#b66657'],
+    [188, 68, 5, 19, '#f4b476'], [213, 67, 4, 24, '#be6e5b'],
+    [181, 61, 41, 6, '#292039'], [184, 60, 35, 4, '#ffce8b'],
+    [186, 52, 30, 8, '#f4b476'], [191, 48, 20, 5, '#ffda9b'],
+    [195, 44, 13, 5, '#ffe5b0'], [198, 41, 8, 4, '#fff0c4'],
+    [185, 55, 5, 5, '#a45354'], [213, 55, 5, 5, '#a45354'],
+    [192, 75, 4, 6, '#292039'], [206, 75, 4, 6, '#292039'],
+    [192, 75, 1, 2, '#fff0c4'], [206, 75, 1, 2, '#fff0c4'],
+    [198, 83, 6, 2, '#804254'], [190, 84, 4, 2, '#f4aa86'], [209, 84, 4, 2, '#f4aa86'],
+    [184, 88, 35, 4, '#4a8b80'], [184, 88, 35, 2, '#96f1bd'],
+    [213, 91, 7, 5, '#73c4a3'], [218, 93, 4, 4, '#96f1bd'],
+    [191, 97, 7, 3, '#ce7952'], [206, 97, 7, 3, '#ce7952'],
+    [190, 32, 2, 8, '#b9d7db'], [192, 28, 3, 5, '#b9d7db'],
+    [206, 29, 2, 8, '#e4ddf0'], [208, 25, 3, 5, '#e4ddf0'],
+  ];
+  for (const [x, y, width, height, color] of cup) rect(titleScene, color, x, y, width, height);
+
   window.drawProject = (canvas, illustration) => {
     const context = canvas.getContext('2d');
     const palette = {
