@@ -130,6 +130,7 @@
     const context = canvas.getContext('2d');
     const palette = {
       satellite: ['#161c37', '#292e50', '#b9a9fa'],
+      mystery: ['#251e3a', '#3b3055', '#b8a3ff'],
       calculator: ['#302647', '#3d3159', '#bda2f2'],
       planner: ['#203246', '#294158', '#8ad4ef'],
       maze: ['#1c3b37', '#254b43', '#96e0ad'],
@@ -144,7 +145,20 @@
     rect(context, accent, 27, 34, 1, 1);
     rect(context, accent, 110, 15, 1, 1);
 
-    if (illustration === 'satellite') {
+    if (illustration === 'mystery') {
+      rect(context, '#191529', 54, 11, 33, 35);
+      rect(context, '#65508e', 52, 8, 32, 34);
+      rect(context, accent, 52, 8, 32, 2);
+      rect(context, accent, 52, 8, 2, 32);
+      rect(context, '#392b58', 55, 11, 26, 28);
+      rect(context, '#e9dcff', 64, 15, 9, 3);
+      rect(context, '#e9dcff', 61, 18, 3, 4);
+      rect(context, '#e9dcff', 73, 18, 3, 6);
+      rect(context, '#e9dcff', 68, 24, 5, 3);
+      rect(context, '#e9dcff', 65, 27, 3, 4);
+      rect(context, '#96f1bd', 65, 34, 3, 3);
+      sparkle(context, 92, 14, '#96f1bd');
+    } else if (illustration === 'satellite') {
       ridge(context, '#252d50', [[0, 54], [25, 45], [49, 39], [74, 36], [99, 38], [120, 43], [136, 50]], 54);
       ridge(context, '#333f67', [[0, 54], [28, 49], [53, 43], [77, 40], [101, 42], [122, 48], [136, 53]], 54);
       for (const [x, y] of [[45, 9], [84, 10], [98, 24], [32, 28], [76, 35], [60, 9]]) rect(context, '#e5ccff', x, y, 1, 1);

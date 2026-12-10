@@ -95,4 +95,10 @@ window.portfolioProjects = [
       },
     ],
   },
+  {
+    title: 'Sandbox2027',
+    category: 'To be discovered',
+    illustration: 'mystery',
+    teaser: true,
+  },
 ];

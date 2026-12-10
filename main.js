@@ -81,6 +81,12 @@ function projectCard(project) {
   const content = element('div', 'card-content');
   const label = element('p', 'card-category', project.category);
   const title = element('h3', '', project.title);
+  content.append(label, title);
+  card.append(art, content);
+  if (project.teaser) {
+    card.classList.add('card-teaser');
+    return card;
+  }
   const description = element('p', 'card-description', project.summary);
   const tags = element('div', 'tags');
   showTags(tags, project.tags);
@@ -96,11 +102,9 @@ function projectCard(project) {
     actions.append(source);
   }
   actions.append(details);
-  content.append(label, title);
   if (project.date) content.append(element('p', 'card-date', project.date));
   if (project.role) content.append(element('p', 'card-role', project.role));
   content.append(description, tags, actions);
-  card.append(art, content);
   return card;
 }
 

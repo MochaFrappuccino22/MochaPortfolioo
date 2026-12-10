@@ -124,6 +124,8 @@ h2 { font: 400 clamp(1rem, 2.25vw, 1.35rem)/1.6 var(--pixel); }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .card { display: flex; flex-direction: column; min-width: 0; background: var(--panel); border: 1px solid var(--line); box-shadow: 4px 4px #090a10; }
 .card:hover, .card:focus-within { border-color: #615784; }
+.card-teaser { align-self: start; }
+.card-teaser .card-category { color: var(--mint); }
 .card-art { width: 100%; aspect-ratio: 136 / 54; height: auto; border-bottom: 1px solid var(--line); }
 .card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 .card:only-child .card-art { height: 100%; min-height: 239px; object-fit: cover; border-right: 1px solid var(--line); border-bottom: 0; }
