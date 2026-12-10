@@ -132,6 +132,30 @@ const arrivalUrl = new URL(location.href);
 const arrivingFromResume = arrivalUrl.searchParams.get('from') === 'resume'
   && (!arrivalUrl.hash || arrivalUrl.hash === '#projects');
 
+const startScreen = document.querySelector('#site-start');
+const releaseStartup = () => document.documentElement.classList.remove('start-screen-pending');
+let hasStarted = false;
+try {
+  hasStarted = sessionStorage.getItem('portfolio-started') === 'yes';
+} catch {
+  // The title screen still works when browser storage is disabled.
+}
+
+if (typeof startScreen.showModal === 'function' && !arrivalUrl.hash && !arrivingFromResume && !hasStarted) {
+  startScreen.addEventListener('close', () => {
+    try {
+      sessionStorage.setItem('portfolio-started', 'yes');
+    } catch {
+      // Dismissing the dialog does not depend on browser storage.
+    }
+    document.querySelector('#main').focus({ preventScroll: true });
+    releaseStartup();
+  }, { once: true });
+  startScreen.showModal();
+} else {
+  releaseStartup();
+}
+
 if (arrivingFromResume) {
   document.querySelector('#projects').scrollIntoView({ block: 'start' });
   arrivalUrl.searchParams.delete('from');

@@ -95,8 +95,11 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
     --shutter-accent: var(--violet);
   }
 
-  body:has(:focus-visible, #certificate:target, #project-dialog[open])::before,
-  body:has(:focus-visible, #certificate:target, #project-dialog[open])::after {
+  .start-screen-pending body::before,
+  .start-screen-pending body::after { content: none; }
+
+  body:has(a:focus-visible, button:focus-visible, #certificate:target, #project-dialog[open])::before,
+  body:has(a:focus-visible, button:focus-visible, #certificate:target, #project-dialog[open])::after {
     visibility: hidden !important;
   }
 }
@@ -161,6 +164,64 @@ dialog { position: fixed; width: min(540px, calc(100% - 32px)); max-height: calc
 dialog:has(.project-certificate:not([hidden])) { width: min(680px, calc(100% - 32px)); }
 dialog:has(.project-gallery:not([hidden])) { width: min(820px, calc(100% - 32px)); }
 dialog::backdrop { background: #080914d9; }
+
+html:has(#site-start[open]) { overflow: hidden; }
+
+#site-start[open] {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(18px, 5vw, 44px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background:
+    radial-gradient(circle, #b8a3ff 0 1px, transparent 1.5px) 12px 10px / 67px 73px,
+    radial-gradient(circle, #96f1bd80 0 1px, transparent 1.5px) 25px 32px / 103px 89px,
+    radial-gradient(ellipse at 50% 30%, #302449, #10111b 72%);
+  box-shadow: none;
+}
+
+.start-card {
+  width: min(100%, 690px);
+  padding: clamp(22px, 5vw, 54px) clamp(14px, 4vw, 36px);
+  text-align: center;
+  border: 2px solid #6f5b92;
+  background: repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 5px), #171528;
+  box-shadow: 5px 5px #0b0a14, inset 0 0 0 4px #242039;
+}
+
+.start-emblem {
+  width: 7px;
+  height: 7px;
+  margin: 14px auto 34px;
+  background: var(--mint);
+  box-shadow: 0 -14px var(--mint), 0 -7px var(--mint), -7px 0 var(--mint), 7px 0 var(--mint),
+    -14px 0 var(--mint), 14px 0 var(--mint), 0 7px var(--mint), 0 14px var(--mint);
+}
+
+.start-card h1 {
+  font: 400 clamp(.8rem, 3.5vw, 2rem)/1.7 var(--pixel);
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  text-shadow: 3px 3px #352b50;
+}
+
+.start-card h1 span { display: block; color: var(--mint); }
+#site-start form { position: static; height: auto; margin-top: 24px; }
+.start-button { justify-content: center; }
+.start-touch { display: none; }
+
+@media (hover: none) and (pointer: coarse) {
+  .start-keyboard { display: none; }
+  .start-touch { display: inline; }
+}
 
 @media screen and (prefers-reduced-motion: no-preference) {
   #project-dialog[open] { animation: project-detail-open 220ms ease-out; }
