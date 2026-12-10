@@ -8,7 +8,7 @@ window.portfolioProjects = [
     illustration: 'satellite',
     summary: 'My first project, built for the NASA Space Apps Challenge. CrewSignal is an app for logging and reviewing wellness readings on Android and Windows.',
     details: 'CrewSignal includes a demo profile with simulated readings. The Android and Windows apps also support local records and report exports.',
-    tags: ['TypeScript', 'React Native', 'Tauri'],
+    tags: ['TypeScript', 'React Native'],
     repository: 'https://github.com/silentshiro-g1thub/crewsignal-spaceapps',
     screenshots: [
       {
