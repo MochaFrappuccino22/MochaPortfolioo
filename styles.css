@@ -59,16 +59,18 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
 .hero h1 { font: 400 clamp(2.2rem, 6vw, 4.75rem)/1.38 var(--pixel); margin: 25px 0 14px; letter-spacing: -.045em; text-shadow: 4px 5px #241e37; }
 .hero h1 span { color: var(--mint); text-shadow: 4px 5px #284d49; }
 
-@media screen and (prefers-reduced-motion: no-preference) {
+@media screen {
   body::before,
   body::after {
+    --shutter-edge: polygon(0 0, 100% 0, 100% 87%, 86% 87%, 86% 91%, 72% 91%, 72% 95%, 58% 95%, 58% 100%, 42% 100%, 42% 96%, 28% 96%, 28% 92%, 14% 92%, 14% 88%, 0 88%);
     content: '';
     position: fixed;
     inset-inline: 0;
     height: 58%;
     z-index: 10;
     pointer-events: none;
-    clip-path: polygon(0 0, 100% 0, 100% 87%, 86% 87%, 86% 91%, 72% 91%, 72% 95%, 58% 95%, 58% 100%, 42% 100%, 42% 96%, 28% 96%, 28% 92%, 14% 92%, 14% 88%, 0 88%);
+    -webkit-clip-path: var(--shutter-edge);
+    clip-path: var(--shutter-edge);
     background:
       linear-gradient(to bottom, transparent 80%, var(--shutter-accent) 80% 81%, transparent 81% 84%, var(--shutter-accent) 84% 85%, transparent 85%),
       repeating-linear-gradient(90deg, #b8affa24 0 1px, transparent 1px 18px),
@@ -79,30 +81,30 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
 
   body::before {
     top: 0;
-    --shutter-direction: -1;
+    --shutter-entry: -70%;
+    --shutter-exit: -101%;
     --shutter-rotation: 0deg;
     --shutter-accent: var(--mint);
   }
 
   body::after {
     bottom: 0;
-    --shutter-direction: 1;
+    --shutter-entry: 70%;
+    --shutter-exit: 101%;
     --shutter-rotation: 180deg;
     --shutter-accent: var(--violet);
   }
 
-  body:focus-within::before,
-  body:focus-within::after,
-  body:has(#certificate:target, #project-dialog[open])::before,
-  body:has(#certificate:target, #project-dialog[open])::after {
+  body:has(:focus-visible, #certificate:target, #project-dialog[open])::before,
+  body:has(:focus-visible, #certificate:target, #project-dialog[open])::after {
     visibility: hidden !important;
   }
 }
 
 @keyframes site-encounter-shutter {
-  from { transform: translateY(calc(var(--shutter-direction) * 70%)) rotate(var(--shutter-rotation)); }
+  from { transform: translateY(var(--shutter-entry)) rotate(var(--shutter-rotation)); }
   35%, 52% { transform: translateY(0) rotate(var(--shutter-rotation)); }
-  to { transform: translateY(calc(var(--shutter-direction) * 101%)) rotate(var(--shutter-rotation)); visibility: hidden; }
+  to { transform: translateY(var(--shutter-exit)) rotate(var(--shutter-rotation)); visibility: hidden; }
 }
 
 .hero-intro { max-width: 420px; color: #d0cde4; }
@@ -228,4 +230,7 @@ dialog form { position: sticky; top: 0; z-index: 1; height: 0; }
   .bar nav { gap: 17px; }
   .about canvas { flex-shrink: 0; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body::before, body::after { content: none; }
+}
