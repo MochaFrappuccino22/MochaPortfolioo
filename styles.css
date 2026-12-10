@@ -81,17 +81,19 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
     visibility: hidden !important;
   }
 
-  #projects:target .section-head {
-    animation: project-log-reveal 420ms steps(7, end) 120ms both;
+  .project-log-entering .section-head {
+    --project-enter-offset: -10px;
+    animation: project-log-reveal 350ms steps(7, end) 60ms backwards;
   }
 
-  #projects:target .project-grid {
-    animation: project-log-reveal 420ms steps(7, end) 200ms both;
+  .project-log-entering .project-grid {
+    --project-enter-offset: 24px;
+    animation: project-log-reveal 420ms steps(7, end) 140ms backwards;
   }
 }
 
 @keyframes project-log-reveal {
-  from { opacity: .7; transform: translateY(16px); }
+  from { opacity: .55; transform: translateY(var(--project-enter-offset)); }
   to { opacity: 1; transform: translateY(0); }
 }
 
