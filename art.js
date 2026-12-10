@@ -113,7 +113,7 @@
   rect(land, '#816c6d', 338, 164, 9, 1);
 
   rect(land, '#17272d', 280, 181, 26, 3);
-  person(land, 279, 150, 2);
+  person(document.querySelector('#landscape-character').getContext('2d'), 279, 150, 2);
   [[244, 155], [256, 174], [306, 169], [313, 157], [348, 171], [366, 163], [246, 182], [326, 181]].forEach(([x, y], i) => {
     if (i % 3) rect(land, '#a6da95', x, y, 1, 1);
     else sparkle(land, x, y, '#a6da95');
@@ -145,8 +145,10 @@
   [[157, 43], [218, 22], [236, 57], [247, 74], [156, 80]].forEach(([x, y]) => sparkle(titleScene, x, y, '#ffe2a4'));
 
   // The cup mascot sits on the ridge beside the title.
+  rect(titleScene, '#151b32', 170, 101, 70, 4);
+  rect(titleScene, '#577a78', 179, 99, 53, 2);
+  const mascot = document.querySelector('#title-mascot').getContext('2d');
   const cup = [
-    [170, 101, 70, 4, '#151b32'], [179, 99, 53, 2, '#577a78'],
     [183, 61, 37, 36, '#292039'], [187, 95, 29, 5, '#292039'],
     [220, 68, 13, 20, '#292039'], [220, 71, 10, 14, '#ce7952'],
     [220, 74, 7, 7, '#343e66'], [220, 81, 7, 4, '#8a4f58'],
@@ -165,7 +167,7 @@
     [190, 32, 2, 8, '#b9d7db'], [192, 28, 3, 5, '#b9d7db'],
     [206, 29, 2, 8, '#e4ddf0'], [208, 25, 3, 5, '#e4ddf0'],
   ];
-  for (const [x, y, width, height, color] of cup) rect(titleScene, color, x, y, width, height);
+  for (const [x, y, width, height, color] of cup) rect(mascot, color, x, y, width, height);
 
   window.drawProject = (canvas, illustration) => {
     const context = canvas.getContext('2d');
