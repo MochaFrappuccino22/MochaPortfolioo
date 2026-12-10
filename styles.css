@@ -144,7 +144,7 @@ html:has(.projects-from-resume:target) { scroll-behavior: auto; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   #project-dialog[open] { animation: project-detail-open 220ms ease-out; }
-  .projects-from-resume { animation: projects-resume-arrival 720ms cubic-bezier(.2, .75, .25, 1) backwards; }
+  .projects-from-resume { animation: projects-resume-arrival 1200ms cubic-bezier(.2, .75, .25, 1) backwards; }
 }
 
 @keyframes projects-resume-arrival {
