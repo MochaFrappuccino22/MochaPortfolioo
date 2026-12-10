@@ -15,6 +15,28 @@ function showTags(container, tags) {
   container.replaceChildren(...tags.map(tag => element('span', 'tag', tag)));
 }
 
+function showScreenshots(screenshots = []) {
+  const gallery = dialog.querySelector('.project-gallery');
+  gallery.hidden = screenshots.length === 0;
+  gallery.querySelector('.project-gallery-grid').replaceChildren(...screenshots.map(screenshot => {
+    const figure = element('figure', 'project-shot');
+    const link = element('a', 'project-shot-link');
+    link.href = screenshot.src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', `Open full-size screenshot: ${screenshot.caption}`);
+    const image = element('img', 'project-shot-image');
+    image.src = screenshot.src;
+    image.alt = screenshot.alt;
+    image.width = screenshot.width;
+    image.height = screenshot.height;
+    image.loading = 'lazy';
+    link.append(image);
+    figure.append(link, element('figcaption', 'project-shot-caption', screenshot.caption));
+    return figure;
+  }));
+}
+
 function openProject(project, button) {
   opener = button;
   dialog.querySelector('#dialog-category').textContent = project.category;
@@ -31,6 +53,7 @@ function openProject(project, button) {
     link.href = url;
     links.append(link);
   }
+  showScreenshots(project.screenshots);
   const certificate = dialog.querySelector('#certificate');
   certificate.hidden = !project.certificate;
   if (project.certificate) {

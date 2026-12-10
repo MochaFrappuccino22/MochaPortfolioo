@@ -138,6 +138,7 @@ h3 { font: 700 1.2rem/1.45 var(--mono); margin: 5px 0; }
 
 dialog { position: fixed; width: min(540px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 30px; color: var(--text); background: var(--panel); border: 2px solid #60577e; box-shadow: 6px 6px #090a10; }
 dialog:has(.project-certificate:not([hidden])) { width: min(680px, calc(100% - 32px)); }
+dialog:has(.project-gallery:not([hidden])) { width: min(820px, calc(100% - 32px)); }
 dialog::backdrop { background: #080914d9; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -152,7 +153,15 @@ dialog h2 { margin: 9px 0 14px; }
 dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
 .dialog-category { padding-right: 28px; }
 .dialog-links { display: flex; flex-wrap: wrap; gap: 12px; }
-.project-certificate { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+.project-gallery, .project-certificate { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+.project-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.project-shot { margin: 0; }
+.project-shot:first-child { grid-column: 1 / -1; }
+.project-shot-link { display: block; border: 1px solid #56516a; }
+.project-shot-link:hover { border-color: var(--mint); }
+.project-shot-image { display: block; width: 100%; height: auto; }
+.project-shot-caption { margin-top: 6px; color: var(--muted); font-size: .875rem; }
+@media (max-width: 540px) { .project-gallery-grid { grid-template-columns: 1fr; } }
 .project-certificate p { color: var(--muted); margin-bottom: 14px; }
 .project-certificate img { display: block; width: 100%; height: auto; border: 1px solid #56516a; }
 .project-certificate .details { display: inline-block; margin-top: 9px; }
