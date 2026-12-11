@@ -88,8 +88,58 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
 
 .hero-frame { position: relative; margin-top: 46px; }
 .hero { position: relative; display: grid; align-items: center; isolation: isolate; min-height: 492px; border: 2px solid #353650; background: #161627; box-shadow: 5px 5px 0 #090a10; overflow: hidden; }
-#peeking-cat { position: absolute; z-index: 1; bottom: calc(100% - 7px); left: clamp(22px, 5vw, 64px); width: 80px; height: auto; pointer-events: none; }
+.cat-pet, .scene-control { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.cat-pet:focus-visible, .scene-control:focus-visible { outline: 2px dashed var(--mint); outline-offset: 3px; }
+.cat-pet.is-happy::after {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(100% - 3px);
+  transform: translateX(-50%);
+  content: '♥' / '';
+  color: #ffaac9;
+  font: 20px/1 var(--mono);
+  text-shadow: 2px 2px #29203b, -1px -1px #29203b;
+  pointer-events: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cat-pet.is-happy::after { animation: happy-heart 1.1s ease-out both; }
+}
+@keyframes happy-heart {
+  0% { transform: translate(-50%, 4px) scale(.7); }
+  30% { transform: translate(-50%, -7px) scale(1.2); }
+  100% { transform: translate(-50%, -16px); opacity: 0; }
+}
+.peeking-cat { position: absolute; z-index: 1; bottom: calc(100% - 7px); left: clamp(22px, 5vw, 64px); width: 80px; }
+.peeking-cat canvas { width: 100%; height: auto; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: -2; }
+.hero-actors { position: absolute; inset: 0; z-index: 1; container-type: size; pointer-events: none; }
+.scene-control {
+  --scene-pixel: max(100cqw / 400, 100cqh / 188);
+  position: absolute;
+  left: calc(var(--scene-anchor, 100%) + (var(--actor-x) - var(--scene-origin, 400)) * var(--scene-pixel));
+  top: calc(50% + (var(--actor-y) - 94) * var(--scene-pixel));
+  width: max(44px, calc(var(--actor-width) * var(--scene-pixel)));
+  height: max(44px, calc(var(--actor-height) * var(--scene-pixel)));
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.companion-cat { --actor-x: 316; --actor-y: 172; --actor-width: 22; --actor-height: 20; }
+.hero-greeting { --actor-x: 292; --actor-y: 165; --actor-width: 22; --actor-height: 32; }
+.hero-greeting span {
+  position: absolute;
+  left: 20%;
+  bottom: calc(100% + 8px);
+  padding: 8px 9px;
+  border: 2px solid #55516c;
+  background: #f3f0ff;
+  color: #2a213e;
+  font: 11px/1 var(--pixel);
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero-greeting span::after { content: ''; position: absolute; top: 100%; left: 8px; border: 5px solid transparent; border-top-color: #f3f0ff; }
+.hero-greeting.is-waving span { visibility: visible; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #10101bf7 0%, #121220e8 31%, #1413257d 49%, transparent 68%); }
 .hero-copy { padding: 48px clamp(25px, 5vw, 64px); }
 .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--mint); font: 700 .875rem/1.55 var(--mono); letter-spacing: .055em; }
@@ -187,24 +237,30 @@ h3 { font: 700 1.2rem/1.45 var(--mono); margin: 5px 0; }
 .empty { color: var(--muted); grid-column: 1 / -1; }
 
 .about { position: relative; display: flex; align-items: center; gap: clamp(20px, 4vw, 38px); margin-top: 56px; padding: clamp(21px, 4vw, 36px); border: 1px solid var(--line); background: var(--panel); scroll-margin-top: 44px; }
-.about::before {
+.running-cat {
   --runner-width: 72px;
   --run-inset: 18px;
   --run-duration: 12s;
-  content: '';
   position: absolute;
   bottom: 100%;
   left: var(--run-inset);
   width: var(--runner-width);
   height: calc(var(--runner-width) / 2);
+}
+.running-cat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: url('assets/ui/cat-run.png') left center / 400% 100% no-repeat;
   image-rendering: pixelated;
-  pointer-events: none;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .about::before {
-    animation: cat-stride 480ms steps(4, end) infinite, cat-cross-panel var(--run-duration) linear infinite, cat-turn var(--run-duration) step-end infinite;
-  }
+  .running-cat { animation: cat-cross-panel var(--run-duration) linear infinite; }
+  .running-cat::before { animation: cat-stride 480ms steps(4, end) infinite, cat-turn var(--run-duration) step-end infinite; }
+  .running-cat:is(:focus-visible, .is-happy), .running-cat:is(:focus-visible, .is-happy)::before { animation-play-state: paused; }
+}
+@media (hover: hover) {
+  .running-cat:hover, .running-cat:hover::before { animation-play-state: paused; }
 }
 @keyframes cat-stride {
   to { background-position-x: calc(-4 * var(--runner-width)); }
@@ -335,8 +391,9 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
   position: relative;
   margin-top: 50px;
 }
-#project-dialog[data-cat="loaf"] .project-gallery::before {
-  content: '';
+.loaf-cat, .nap-cat { display: none; }
+#project-dialog[data-cat="loaf"] .loaf-cat {
+  display: block;
   position: absolute;
   top: -40px;
   inset-inline-end: clamp(16px, 6vw, 54px);
@@ -344,10 +401,9 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
   height: 40px;
   background: url('assets/ui/cat-loaf.png?v=2') left center / 200% 100% no-repeat;
   image-rendering: pixelated;
-  pointer-events: none;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  #project-dialog[open][data-cat="loaf"] .project-gallery::before {
+  #project-dialog[open][data-cat="loaf"] .loaf-cat {
     animation: loaf-idle 4.6s step-end infinite;
   }
 }
@@ -355,8 +411,7 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
   0%, 95%, 100% { background-position-x: left; }
   90% { background-position-x: right; }
 }
-.nap-cat { display: none; }
-#project-dialog[data-cat="nap"] #project-gallery-heading { display: flex; align-items: center; gap: 10px; }
+#project-dialog[data-cat="nap"] .project-gallery-title { display: flex; align-items: center; gap: 10px; }
 #project-dialog[data-cat="nap"] .nap-cat { --nap-width: 96px; display: block; position: relative; flex: 0 0 var(--nap-width); height: calc(var(--nap-width) * 10 / 24); }
 .nap-cat::before {
   content: '';
@@ -375,6 +430,7 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
 }
 .nap-cat span:nth-child(2) { left: 81%; bottom: 70%; font-size: 8px; }
 .nap-cat span:nth-child(3) { left: 90%; bottom: 87%; font-size: 7px; }
+.nap-cat.is-happy span { visibility: hidden; }
 @media screen and (prefers-reduced-motion: no-preference) {
   #project-dialog[open][data-cat="nap"] .nap-cat::before { animation: nap-breathe 2.8s ease-in-out infinite; }
   #project-dialog[open][data-cat="nap"] .nap-cat span { animation: nap-zzz 3.6s ease-out infinite; }
@@ -403,7 +459,7 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
 @media (max-width: 540px) {
   #project-dialog { padding: 20px 16px; }
   #project-dialog .close { right: 0; top: -4px; }
-  #project-dialog[data-cat="loaf"] .project-gallery::before { inset-inline-end: 14px; }
+  #project-dialog[data-cat="loaf"] .loaf-cat { inset-inline-end: 14px; }
   #project-dialog[data-cat="nap"] .nap-cat { --nap-width: 84px; }
   .project-gallery-grid { grid-template-columns: 1fr; }
   .project-gallery-portrait .project-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -435,9 +491,10 @@ dialog form { position: sticky; top: 0; z-index: 1; height: 0; }
   nav { gap: 12px; }
   .hero-frame { margin-top: 38px; }
   .hero { min-height: 540px; align-items: start; }
-  #peeking-cat { width: 64px; bottom: calc(100% - 5px); }
+  .peeking-cat { width: 64px; bottom: calc(100% - 5px); }
   .hero-copy { padding: 26px 20px; }
   .hero canvas { top: auto; bottom: 0; height: 64%; object-position: 89% center; }
+  .hero-actors { top: auto; height: 64%; --scene-anchor: 89%; --scene-origin: 356; }
   .hero::before { background: linear-gradient(#10101b 34%, #10101bf5 52%, transparent 80%), linear-gradient(90deg, #10101b90, transparent 70%); }
   .hero h1 { margin-top: 18px; }
   .hero .primary { margin-top: 17px; }
@@ -445,7 +502,7 @@ dialog form { position: sticky; top: 0; z-index: 1; height: 0; }
   .projects { margin-top: 42px; }
   .project-grid { grid-template-columns: 1fr; }
   .about { margin-top: 42px; align-items: start; }
-  .about::before { --runner-width: 60px; --run-duration: 7s; }
+  .running-cat { --runner-width: 60px; --run-duration: 7s; }
   .about canvas { width: 56px; height: 56px; }
 }
 @media (max-width: 480px) {

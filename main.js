@@ -4,6 +4,15 @@ const filters = document.querySelector('#filters');
 const dialog = document.querySelector('#project-dialog');
 let opener;
 
+for (const cat of document.querySelectorAll('[data-pet]')) {
+  let reactionTimer;
+  cat.addEventListener('click', () => {
+    clearTimeout(reactionTimer);
+    cat.classList.add('is-happy');
+    reactionTimer = setTimeout(() => cat.classList.remove('is-happy'), 1100);
+  });
+}
+
 function element(tag, className, content) {
   const node = document.createElement(tag);
   node.className = className;

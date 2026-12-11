@@ -65,7 +65,7 @@
     }
   }
 
-  function person(context, x, y, scale) {
+  function person(context, x, y, scale, wave = 0) {
     const palette = {
       o: '#141526', h: '#382c43', H: '#59435b', s: '#ffd0a5', S: '#d99b8a',
       g: '#292b32', G: '#17181d', w: '#535762', b: '#252832', B: '#171920',
@@ -77,8 +77,17 @@
       '....obbBbo....', '....obooBo....', '...ooBoBoo....', '...ooooooo....',
     ];
     rows.forEach((row, dy) => [...row].forEach((pixel, dx) => {
+      if (wave && dx >= 11 && dy >= 8 && dy <= 11) return;
       if (pixel in palette) rect(context, palette[pixel], x + dx * scale, y + dy * scale, scale, scale);
     }));
+    if (wave) {
+      const arm = wave === 1
+        ? [[10, 8, 4, 3, 'o'], [11, 8, 2, 2, 'g'], [12, 6, 3, 3, 'o'], [13, 5, 2, 3, 's']]
+        : [[10, 8, 5, 3, 'o'], [11, 8, 3, 2, 'g'], [14, 7, 3, 3, 'o'], [15, 6, 2, 3, 's']];
+      for (const [dx, dy, width, height, pixel] of arm) {
+        rect(context, palette[pixel], x + dx * scale, y + dy * scale, width * scale, height * scale);
+      }
+    }
   }
 
   const sky = ['#19182e', '#1d1b37', '#231f40', '#2b234a', '#332852', '#3b2e59', '#44345f', '#4a3967', '#503e6d', '#594673'];
@@ -141,7 +150,57 @@
   rect(land, '#816c6d', 338, 164, 9, 1);
 
   rect(land, '#17272d', 280, 181, 26, 3);
-  person(document.querySelector('#landscape-character').getContext('2d'), 279, 150, 2);
+  const heroCanvas = document.querySelector('#landscape-character');
+  const hero = heroCanvas.getContext('2d');
+  function drawHero(wave = 0) {
+    hero.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+    person(hero, 279, 150, 2, wave);
+  }
+  drawHero();
+  const greeting = document.querySelector('.hero-greeting');
+  if (greeting) {
+    let waveTimer;
+    let greetingTimer;
+    function greet() {
+      clearInterval(waveTimer);
+      clearTimeout(greetingTimer);
+      greeting.classList.add('is-waving');
+      let wave = 1;
+      drawHero(catMotion.matches ? wave : 0);
+      if (catMotion.matches) {
+        waveTimer = setInterval(() => {
+          wave = wave === 1 ? 2 : 1;
+          drawHero(wave);
+        }, 210);
+      }
+      greetingTimer = setTimeout(() => {
+        clearInterval(waveTimer);
+        drawHero();
+        greeting.classList.remove('is-waving');
+      }, 1700);
+    }
+    greeting.addEventListener('click', greet);
+    catMotion.addEventListener('change', () => {
+      if (!catMotion.matches) {
+        clearInterval(waveTimer);
+        drawHero();
+      }
+    });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      const title = document.querySelector('#site-start');
+      if (title.open) {
+        title.addEventListener('close', () => {
+          const bounds = heroCanvas.getBoundingClientRect();
+          if (bounds.bottom > 0 && bounds.top < window.innerHeight) greet();
+        }, { once: true });
+      } else {
+        greet();
+      }
+      observer.disconnect();
+    }, { threshold: 0.35 });
+    observer.observe(heroCanvas);
+  }
   const cat = [
     [305, 180, 22, 2, '#17272d'],
     [320, 173, 5, 6, '#151522'], [323, 166, 3, 10, '#151522'], [321, 165, 4, 3, '#151522'],

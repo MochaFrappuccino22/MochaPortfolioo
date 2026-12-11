@@ -75,6 +75,29 @@
     }
   }
 
+  function meow(time) {
+    const voice = context.createOscillator();
+    const envelope = context.createGain();
+    voice.type = 'sawtooth';
+    voice.frequency.setValueAtTime(390, time);
+    voice.frequency.exponentialRampToValueAtTime(670, time + 0.095);
+    voice.frequency.exponentialRampToValueAtTime(360, time + 0.34);
+    envelope.gain.setValueAtTime(0.0001, time);
+    envelope.gain.exponentialRampToValueAtTime(0.23, time + 0.07);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, time + 0.37);
+    for (const [from, to, resonance] of [[760, 430, 2], [1760, 900, 3]]) {
+      const formant = context.createBiquadFilter();
+      formant.type = 'bandpass';
+      formant.Q.value = resonance;
+      formant.frequency.setValueAtTime(from, time);
+      formant.frequency.exponentialRampToValueAtTime(to, time + 0.34);
+      voice.connect(formant).connect(envelope);
+    }
+    envelope.connect(master);
+    voice.start(time);
+    voice.stop(time + 0.38);
+  }
+
   function playEffect(kind) {
     const now = context.currentTime;
     if (kind === 'start') {
@@ -82,6 +105,8 @@
     } else if (kind === 'details') {
       tone(76, 'triangle', now, 0.085, 0.15, master);
       tone(81, 'triangle', now + 0.05, 0.115, 0.13, master);
+    } else if (kind === 'meow') {
+      meow(now);
     } else if (kind === 'click') {
       tone(83, 'triangle', now, 0.08, 0.14, master);
     }
@@ -130,7 +155,7 @@
     if (muted) return;
     soundStarted = true;
     remember('portfolio-sound-started', 'yes');
-    const kind = control.matches('.start-button') ? 'start' : control.matches('.details, .close') ? 'details' : 'click';
+    const kind = control.matches('[data-pet]') ? 'meow' : control.matches('.start-button') ? 'start' : control.matches('.details, .close') ? 'details' : 'click';
     startSound(kind).catch(() => {});
   }, { capture: true });
 
