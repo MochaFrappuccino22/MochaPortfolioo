@@ -33,6 +33,10 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.65 Inter, system-ui, sans-serif; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
+@media (any-pointer: fine) and (forced-colors: none) {
+  html { cursor: url('assets/ui/pixel-cursor.png') 3 2, auto; }
+  a[href], button:not(:disabled), summary { cursor: url('assets/ui/pixel-pointer.png') 8 2, pointer; }
+}
 a:focus-visible, button:focus-visible { outline: 2px dashed var(--violet); outline-offset: 4px; }
 canvas { display: block; image-rendering: pixelated; }
 h1, h2, h3, p { margin: 0; }
@@ -49,9 +53,38 @@ h1, h2, h3, p { margin: 0; }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px clamp(15px, 4vw, 34px); color: var(--muted); font: .875rem/1.5 var(--mono); }
 nav a { padding-block: 8px; }
 nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
-.audio-toggle { padding: 5px 8px; border: 1px solid #454263; background: var(--panel); color: var(--mint); font: .75rem/1.5 var(--mono); white-space: nowrap; }
+.audio-toggle {
+  position: relative;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #454263;
+  background: var(--panel);
+  color: var(--mint);
+}
+.audio-toggle::before, .audio-toggle::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  height: 14px;
+  background: currentColor;
+}
+.audio-toggle::before {
+  left: 6px;
+  width: 12px;
+  clip-path: polygon(0 29%, 33% 29%, 33% 15%, 55% 15%, 55% 0, 100% 0, 100% 100%, 55% 100%, 55% 85%, 33% 85%, 33% 71%, 0 71%);
+}
+.audio-toggle::after {
+  right: 5px;
+  width: 8px;
+  clip-path: polygon(0 0, 50% 0, 50% 15%, 75% 15%, 75% 30%, 100% 30%, 100% 70%, 75% 70%, 75% 85%, 50% 85%, 50% 100%, 0 100%, 0 85%, 25% 85%, 25% 70%, 50% 70%, 50% 30%, 25% 30%, 25% 15%, 0 15%);
+}
 .audio-toggle:hover { border-color: var(--mint); }
 .audio-toggle[aria-pressed="true"] { color: var(--muted); }
+.audio-toggle[aria-pressed="true"]::after {
+  clip-path: polygon(0 35%, 25% 20%, 50% 40%, 75% 20%, 100% 35%, 75% 50%, 100% 65%, 75% 80%, 50% 60%, 25% 80%, 0 65%, 25% 50%);
+}
 
 .hero { position: relative; display: grid; align-items: center; isolation: isolate; margin-top: 32px; min-height: 492px; border: 2px solid #353650; background: #161627; box-shadow: 5px 5px 0 #090a10; overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: -2; }

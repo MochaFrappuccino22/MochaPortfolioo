@@ -30,7 +30,7 @@
   function updateControls() {
     for (const button of controls) {
       button.hidden = false;
-      button.textContent = muted ? 'Sound off' : 'Sound on';
+      button.title = muted ? 'Turn sound on' : 'Turn sound off';
       button.setAttribute('aria-pressed', String(muted));
     }
   }
