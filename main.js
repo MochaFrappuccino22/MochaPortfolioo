@@ -41,6 +41,7 @@ function showScreenshots(screenshots = []) {
 
 function openProject(project, button) {
   opener = button;
+  dialog.dataset.cat = project.detailsCat ?? '';
   dialog.querySelector('#dialog-category').textContent = project.category;
   dialog.querySelector('#dialog-title').textContent = project.title;
   dialog.querySelector('#dialog-date').textContent = project.date ?? '';

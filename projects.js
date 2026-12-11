@@ -2,6 +2,7 @@
 window.portfolioProjects = [
   {
     title: 'CrewSignal',
+    detailsCat: 'loaf',
     category: 'NASA Space Apps Challenge · Manila',
     date: 'November 14–15, 2026',
     role: 'Quality Assurance & Bug Fixing',
@@ -42,6 +43,7 @@ window.portfolioProjects = [
   },
   {
     title: 'ApruBa',
+    detailsCat: 'nap',
     category: 'CCS Summit Hackathon',
     date: 'December 3, 2026',
     role: 'UI/UX Designer',
