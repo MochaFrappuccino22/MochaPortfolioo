@@ -86,7 +86,9 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
   clip-path: polygon(0 35%, 25% 20%, 50% 40%, 75% 20%, 100% 35%, 75% 50%, 100% 65%, 75% 80%, 50% 60%, 25% 80%, 0 65%, 25% 50%);
 }
 
-.hero { position: relative; display: grid; align-items: center; isolation: isolate; margin-top: 32px; min-height: 492px; border: 2px solid #353650; background: #161627; box-shadow: 5px 5px 0 #090a10; overflow: hidden; }
+.hero-frame { position: relative; margin-top: 42px; }
+.hero { position: relative; display: grid; align-items: center; isolation: isolate; min-height: 492px; border: 2px solid #353650; background: #161627; box-shadow: 5px 5px 0 #090a10; overflow: hidden; }
+#peeking-cat { position: absolute; z-index: 1; bottom: calc(100% - 7px); left: clamp(22px, 5vw, 64px); width: 64px; height: auto; pointer-events: none; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: -2; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #10101bf7 0%, #121220e8 31%, #1413257d 49%, transparent 68%); }
 .hero-copy { padding: 48px clamp(25px, 5vw, 64px); }
@@ -338,7 +340,9 @@ dialog form { position: sticky; top: 0; z-index: 1; height: 0; }
   .brand { font-size: .56rem; }
   .brand .brand-icon { width: 24px; height: 24px; margin-right: 6px; }
   nav { gap: 12px; }
-  .hero { min-height: 540px; margin-top: 19px; align-items: start; }
+  .hero-frame { margin-top: 32px; }
+  .hero { min-height: 540px; align-items: start; }
+  #peeking-cat { width: 48px; bottom: calc(100% - 5px); }
   .hero-copy { padding: 26px 20px; }
   .hero canvas { top: auto; bottom: 0; height: 64%; object-position: 89% center; }
   .hero::before { background: linear-gradient(#10101b 34%, #10101bf5 52%, transparent 80%), linear-gradient(90deg, #10101b90, transparent 70%); }

@@ -131,6 +131,20 @@
     else sparkle(land, x, y, '#a6da95');
   });
 
+  const peekingCat = document.querySelector('#peeking-cat').getContext('2d');
+  const peek = [
+    [4, 7, 5, 10, '#68647e'], [23, 7, 5, 10, '#68647e'],
+    [4, 4, 3, 5, '#68647e'], [25, 4, 3, 5, '#68647e'],
+    [6, 6, 2, 6, '#1a1a27'], [24, 6, 2, 6, '#1a1a27'],
+    [7, 9, 18, 3, '#68647e'], [4, 11, 24, 9, '#68647e'],
+    [6, 11, 20, 9, '#222333'], [7, 12, 4, 2, '#424357'],
+    [8, 14, 4, 2, '#96f1bd'], [20, 14, 4, 2, '#96f1bd'],
+    [15, 17, 2, 1, '#d79ba5'],
+    [2, 20, 8, 4, '#151522'], [22, 20, 8, 4, '#151522'],
+    [3, 20, 6, 2, '#454457'], [23, 20, 6, 2, '#454457'],
+  ];
+  for (const [x, y, width, height, color] of peek) rect(peekingCat, color, x, y, width, height);
+
   const avatar = document.querySelector('#avatar').getContext('2d');
   rect(avatar, '#24223c', 0, 0, 48, 48);
   rect(avatar, '#302c4a', 4, 4, 40, 40);
