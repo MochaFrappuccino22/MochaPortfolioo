@@ -12,6 +12,34 @@
     context.fillRect(x, y, width, height);
   }
 
+  const catMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  function animateCatBlink(context, eyes, fur, period) {
+    function drawEyes(closed) {
+      for (const [x, y, width, height] of eyes) {
+        rect(context, closed ? fur : '#96f1bd', x, y, width, height);
+        if (closed) rect(context, '#747186', x, y + height - 1, width, 1);
+      }
+    }
+
+    let interval;
+    let reopen;
+    function syncMotion() {
+      window.clearInterval(interval);
+      window.clearTimeout(reopen);
+      drawEyes(false);
+      if (catMotion.matches) {
+        interval = window.setInterval(() => {
+          drawEyes(true);
+          reopen = window.setTimeout(() => drawEyes(false), 145);
+        }, period);
+      }
+    }
+
+    syncMotion();
+    catMotion.addEventListener('change', syncMotion);
+  }
+
   function sparkle(context, x, y, color) {
     rect(context, color, x - 2, y, 5, 1);
     rect(context, color, x, y - 2, 1, 5);
@@ -123,13 +151,14 @@
     [305, 166, 11, 9, '#151522'], [305, 163, 2, 5, '#151522'], [314, 163, 2, 5, '#151522'],
     [306, 165, 2, 3, '#404252'], [313, 165, 2, 3, '#404252'],
     [306, 168, 9, 5, '#242532'], [307, 167, 7, 1, '#404252'],
-    [307, 170, 2, 1, '#96f1bd'], [312, 170, 2, 1, '#96f1bd'], [310, 172, 1, 1, '#ba8a94'],
+    [310, 172, 1, 1, '#ba8a94'],
   ];
   for (const [x, y, width, height, color] of cat) rect(land, color, x, y, width, height);
   [[244, 155], [256, 174], [306, 169], [313, 157], [348, 171], [366, 163], [246, 182], [326, 181]].forEach(([x, y], i) => {
     if (i % 3) rect(land, '#a6da95', x, y, 1, 1);
     else sparkle(land, x, y, '#a6da95');
   });
+  animateCatBlink(land, [[307, 170, 2, 2], [312, 170, 2, 2]], '#242532', 4700);
 
   const peekingCat = document.querySelector('#peeking-cat').getContext('2d');
   const peek = [
@@ -138,12 +167,12 @@
     [6, 6, 2, 6, '#1a1a27'], [24, 6, 2, 6, '#1a1a27'],
     [7, 9, 18, 3, '#68647e'], [4, 11, 24, 9, '#68647e'],
     [6, 11, 20, 9, '#222333'], [7, 12, 4, 2, '#424357'],
-    [8, 14, 4, 2, '#96f1bd'], [20, 14, 4, 2, '#96f1bd'],
     [15, 17, 2, 1, '#d79ba5'],
     [2, 20, 8, 4, '#151522'], [22, 20, 8, 4, '#151522'],
     [3, 20, 6, 2, '#454457'], [23, 20, 6, 2, '#454457'],
   ];
   for (const [x, y, width, height, color] of peek) rect(peekingCat, color, x, y, width, height);
+  animateCatBlink(peekingCat, [[8, 14, 4, 2], [20, 14, 4, 2]], '#222333', 3400);
 
   const avatar = document.querySelector('#avatar').getContext('2d');
   rect(avatar, '#24223c', 0, 0, 48, 48);
