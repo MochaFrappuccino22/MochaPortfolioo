@@ -46,9 +46,12 @@ h1, h2, h3, p { margin: 0; }
 .brand-icon, .brand-name span { color: var(--mint); }
 .brand-name { overflow-wrap: anywhere; }
 .brand .brand-icon { width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center; margin-right: 12px; background: #20382f; font: 1.3rem/1 var(--mono); }
-nav { display: flex; gap: clamp(15px, 4vw, 34px); color: var(--muted); font: .875rem/1.5 var(--mono); }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px clamp(15px, 4vw, 34px); color: var(--muted); font: .875rem/1.5 var(--mono); }
 nav a { padding-block: 8px; }
 nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
+.audio-toggle { padding: 5px 8px; border: 1px solid #454263; background: var(--panel); color: var(--mint); font: .75rem/1.5 var(--mono); white-space: nowrap; }
+.audio-toggle:hover { border-color: var(--mint); }
+.audio-toggle[aria-pressed="true"] { color: var(--muted); }
 
 .hero { position: relative; display: grid; align-items: center; isolation: isolate; margin-top: 32px; min-height: 492px; border: 2px solid #353650; background: #161627; box-shadow: 5px 5px 0 #090a10; overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: -2; }
@@ -241,7 +244,7 @@ html:has(#site-start[open]) { overflow: hidden; }
   text-transform: uppercase;
 }
 
-#site-start form { position: static; height: auto; padding: clamp(12px, 2.5vw, 24px); text-align: center; }
+#site-start form { position: static; height: auto; padding: clamp(12px, 2.5vw, 24px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
 .start-button { justify-content: center; font-size: clamp(.7rem, 2vw, .875rem); }
 .start-touch { display: none; }
 

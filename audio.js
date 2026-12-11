@@ -1,0 +1,144 @@
+(() => {
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  if (!AudioEngine) return;
+
+  const controls = document.querySelectorAll('[data-audio-toggle]');
+  const melody = [
+    67, 71, 74, null, 76, 74, 71, null,
+    69, 72, 76, null, 79, 76, 72, null,
+    71, 74, 78, null, 81, 78, 74, null,
+    69, 71, 74, 71, 67, null, 62, null,
+  ];
+  const bass = [43, 48, 47, 50];
+  const beat = 0.255;
+  let muted = false;
+  let soundStarted = false;
+  let context;
+  let master;
+  let music;
+  let musicTimer = null;
+  let nextBeat;
+  let step = 0;
+
+  try {
+    muted = localStorage.getItem('portfolio-muted') === 'yes';
+    soundStarted = sessionStorage.getItem('portfolio-sound-started') === 'yes';
+  } catch {
+    // Audio still works for this page when storage is disabled.
+  }
+
+  function updateControls() {
+    for (const button of controls) {
+      button.hidden = false;
+      button.textContent = muted ? 'Sound off' : 'Sound on';
+      button.setAttribute('aria-pressed', String(muted));
+    }
+  }
+
+  function tone(note, wave, time, length, volume, output) {
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = wave;
+    oscillator.frequency.value = 440 * 2 ** ((note - 69) / 12);
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(volume, time + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + length);
+    oscillator.connect(gain).connect(output);
+    oscillator.start(time);
+    oscillator.stop(time + length);
+  }
+
+  function scheduleMusic() {
+    if (nextBeat < context.currentTime) nextBeat = context.currentTime + 0.02;
+    while (nextBeat < context.currentTime + 0.18) {
+      const note = melody[step];
+      const root = bass[Math.floor(step / 8)];
+      if (note !== null) tone(note, 'square', nextBeat, 0.17, 0.04, music);
+      if (step % 4 === 0) tone(root, 'triangle', nextBeat, 0.32, 0.12, music);
+      if (step % 4 === 2) tone(root + 12, 'triangle', nextBeat, 0.19, 0.055, music);
+      step = (step + 1) % melody.length;
+      nextBeat += beat;
+    }
+  }
+
+  function syncPlayback() {
+    if (!context) return;
+    const active = !muted && !document.hidden && context.state === 'running';
+    master.gain.setTargetAtTime(active ? 0.65 : 0, context.currentTime, 0.025);
+    if (active && musicTimer === null) {
+      nextBeat = context.currentTime + 0.16;
+      scheduleMusic();
+      musicTimer = window.setInterval(scheduleMusic, 90);
+    } else if (!active && musicTimer !== null) {
+      window.clearInterval(musicTimer);
+      musicTimer = null;
+    }
+  }
+
+  function playEffect(kind) {
+    const now = context.currentTime;
+    if (kind === 'start') {
+      [72, 76, 79, 84].forEach((note, index) => tone(note, 'triangle', now + index * 0.065, 0.13, 0.17, master));
+    } else if (kind === 'details') {
+      tone(76, 'triangle', now, 0.085, 0.15, master);
+      tone(81, 'triangle', now + 0.05, 0.115, 0.13, master);
+    } else if (kind === 'click') {
+      tone(83, 'triangle', now, 0.08, 0.14, master);
+    }
+  }
+
+  async function startSound(effect) {
+    if (muted || document.hidden) return;
+    if (!context) {
+      context = new AudioEngine();
+      master = context.createGain();
+      master.gain.value = 0;
+      master.connect(context.destination);
+      music = context.createBiquadFilter();
+      music.type = 'lowpass';
+      music.frequency.value = 1500;
+      music.Q.value = 0.4;
+      music.connect(master);
+      context.addEventListener('statechange', syncPlayback);
+    }
+    if (context.state !== 'running') await context.resume();
+    syncPlayback();
+    if (!muted && !document.hidden && effect) playEffect(effect);
+  }
+
+  function remember(key, value, persistent = false) {
+    try {
+      (persistent ? localStorage : sessionStorage).setItem(key, value);
+    } catch {
+      // Storage is optional for playback.
+    }
+  }
+
+  updateControls();
+  document.addEventListener('click', event => {
+    const control = event.target.closest('a[href], button, summary');
+    if (!event.isTrusted || !control) return;
+    if (control.matches('[data-audio-toggle]')) {
+      muted = !muted;
+      remember('portfolio-muted', muted ? 'yes' : 'no', true);
+      updateControls();
+      if (muted) {
+        syncPlayback();
+        return;
+      }
+    }
+    if (muted) return;
+    soundStarted = true;
+    remember('portfolio-sound-started', 'yes');
+    const kind = control.matches('.start-button') ? 'start' : control.matches('.details, .close') ? 'details' : 'click';
+    startSound(kind).catch(() => {});
+  }, { capture: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) syncPlayback();
+    else if (soundStarted) startSound().catch(() => {});
+  });
+  window.addEventListener('pageshow', () => {
+    if (soundStarted) startSound().catch(() => {});
+  });
+})();
