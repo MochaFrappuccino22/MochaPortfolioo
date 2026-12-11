@@ -202,17 +202,6 @@ dialog { position: fixed; width: min(540px, calc(100% - 32px)); max-height: calc
 dialog:has(.project-certificate:not([hidden])) { width: min(680px, calc(100% - 32px)); }
 dialog:has(.project-gallery:not([hidden])) { width: min(820px, calc(100% - 32px)); }
 dialog::backdrop { background: #080914d9; }
-#project-dialog[data-cat="loaf"]::before {
-  content: '';
-  position: absolute;
-  top: 2px;
-  right: 64px;
-  width: 66px;
-  height: 30px;
-  background: url('assets/ui/cat-loaf.png') center / contain no-repeat;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
 
 html:has(#site-start[open]) { overflow: hidden; }
 
@@ -312,6 +301,31 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
 .dialog-category { padding-right: 28px; }
 .dialog-links { display: flex; flex-wrap: wrap; gap: 12px; }
 .project-gallery, .project-certificate { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+#project-dialog[data-cat="loaf"] .project-gallery {
+  position: relative;
+  margin-top: 50px;
+}
+#project-dialog[data-cat="loaf"] .project-gallery::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 88px;
+  height: 40px;
+  background: url('assets/ui/cat-loaf.png?v=2') left center / 200% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #project-dialog[open][data-cat="loaf"] .project-gallery::before {
+    animation: loaf-idle 4.6s step-end infinite;
+  }
+}
+@keyframes loaf-idle {
+  0%, 95%, 100% { background-position-x: left; }
+  90% { background-position-x: right; }
+}
 #project-dialog[data-cat="nap"] #project-gallery-heading { display: flex; align-items: center; gap: 10px; }
 #project-dialog[data-cat="nap"] #project-gallery-heading::before {
   content: '';
