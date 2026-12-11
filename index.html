@@ -48,7 +48,7 @@
         <canvas class="idle-sprite" id="landscape-character" width="400" height="188" aria-hidden="true"></canvas>
         <div class="hero-actors">
           <button type="button" class="scene-control hero-greeting" aria-label="Wave to the hero"><span aria-hidden="true">Hi!</span></button>
-          <button type="button" class="scene-control cat-pet companion-cat" data-pet aria-label="Pet the cat beside the hero"></button>
+          <button type="button" class="scene-control cat-pet companion-cat" data-pet="companion" aria-label="Pet the cat beside the hero"></button>
         </div>
         <div class="hero-copy">
           <p class="eyebrow"><span aria-hidden="true"></span> COMPUTER SCIENCE · YEAR 01</p>
@@ -57,7 +57,7 @@
           <a class="primary" href="#projects"><span aria-hidden="true">▸</span> Explore projects</a>
         </div>
       </section>
-      <button type="button" class="cat-pet peeking-cat" data-pet aria-label="Pet the peeking cat"><canvas id="peeking-cat" width="32" height="24" aria-hidden="true"></canvas></button>
+      <button type="button" class="cat-pet peeking-cat" data-pet="peek" aria-label="Pet the peeking cat"><canvas id="peeking-cat" width="32" height="24" aria-hidden="true"></canvas></button>
     </div>
 
     <section class="projects" id="projects" aria-labelledby="project-heading">
@@ -81,7 +81,7 @@
           </div>
         </div>
       </div>
-      <button type="button" class="cat-pet yarn-cat" data-pet aria-label="Pet the cat playing with yarn"></button>
+      <button type="button" class="cat-pet yarn-cat" data-pet="yarn" aria-label="Pet the cat playing with yarn"></button>
     </section>
   </main>
 
@@ -97,9 +97,9 @@
     <div class="tags" id="dialog-tags"></div>
     <div class="dialog-links" id="dialog-links"></div>
     <section class="project-gallery" aria-labelledby="project-gallery-heading" hidden>
-      <button type="button" class="cat-pet loaf-cat" data-pet aria-label="Pet the CrewSignal cat"></button>
+      <button type="button" class="cat-pet loaf-cat" data-pet="loaf" aria-label="Pet the CrewSignal cat"></button>
       <div class="project-gallery-title">
-        <button type="button" class="cat-pet nap-cat" data-pet aria-label="Pet the sleeping ApruBa cat"><span aria-hidden="true">Z</span><span aria-hidden="true">z</span><span aria-hidden="true">z</span></button>
+        <button type="button" class="cat-pet nap-cat" data-pet="nap" aria-label="Wake the sleeping ApruBa cat"><span aria-hidden="true">Z</span><span aria-hidden="true">z</span><span aria-hidden="true">z</span></button>
         <h3 id="project-gallery-heading">Demo screenshots</h3>
       </div>
       <div class="project-gallery-grid"></div>

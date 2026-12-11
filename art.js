@@ -14,7 +14,7 @@
 
   const catMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
-  function animateCatBlink(context, eyes, fur, period) {
+  function animateCatBlink(context, eyes, fur, period, pet) {
     function drawEyes(closed) {
       for (const [x, y, width, height] of eyes) {
         rect(context, closed ? fur : '#96f1bd', x, y, width, height);
@@ -24,12 +24,15 @@
 
     let interval;
     let reopen;
+    let petBlink;
+    let petting = false;
     function syncMotion() {
       window.clearInterval(interval);
       window.clearTimeout(reopen);
-      drawEyes(false);
+      drawEyes(petting);
       if (catMotion.matches) {
         interval = window.setInterval(() => {
+          if (petting) return;
           drawEyes(true);
           reopen = window.setTimeout(() => drawEyes(false), 145);
         }, period);
@@ -38,6 +41,16 @@
 
     syncMotion();
     catMotion.addEventListener('change', syncMotion);
+    pet?.addEventListener('click', () => {
+      clearTimeout(reopen);
+      clearTimeout(petBlink);
+      petting = true;
+      drawEyes(true);
+      petBlink = setTimeout(() => {
+        petting = false;
+        drawEyes(false);
+      }, 820);
+    });
   }
 
   function sparkle(context, x, y, color) {
@@ -217,7 +230,7 @@
     if (i % 3) rect(land, '#a6da95', x, y, 1, 1);
     else sparkle(land, x, y, '#a6da95');
   });
-  animateCatBlink(land, [[307, 170, 2, 2], [312, 170, 2, 2]], '#242532', 4700);
+  animateCatBlink(land, [[307, 170, 2, 2], [312, 170, 2, 2]], '#242532', 4700, document.querySelector('.companion-cat'));
 
   const peekingCat = document.querySelector('#peeking-cat').getContext('2d');
   const peek = [

@@ -4,12 +4,16 @@ const filters = document.querySelector('#filters');
 const dialog = document.querySelector('#project-dialog');
 let opener;
 
+const petReactionTimes = { peek: 1000, companion: 1300, loaf: 1250, nap: 3000, yarn: 1400 };
 for (const cat of document.querySelectorAll('[data-pet]')) {
   let reactionTimer;
   cat.addEventListener('click', () => {
     clearTimeout(reactionTimer);
-    cat.classList.add('is-happy');
-    reactionTimer = setTimeout(() => cat.classList.remove('is-happy'), 1100);
+    cat.classList.remove('is-reacting');
+    // Flush the old animation so a second tap replays it.
+    cat.getBoundingClientRect();
+    cat.classList.add('is-reacting');
+    reactionTimer = setTimeout(() => cat.classList.remove('is-reacting'), petReactionTimes[cat.dataset.pet]);
   });
 }
 

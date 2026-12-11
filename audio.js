@@ -11,6 +11,7 @@
   ];
   const bass = [43, 48, 47, 50];
   const beat = 0.255;
+  const catCalls = { peek: [1.3, .62], companion: [.85, 1.15], loaf: [.72, 1.4], yarn: [1.1, .7] };
   let muted = false;
   let soundStarted = false;
   let context;
@@ -19,6 +20,7 @@
   let musicTimer = null;
   let nextBeat;
   let step = 0;
+  let purrEnds = 0;
 
   try {
     muted = localStorage.getItem('portfolio-muted') === 'yes';
@@ -75,27 +77,53 @@
     }
   }
 
-  function meow(time) {
+  function meow(time, pitch, length) {
     const voice = context.createOscillator();
     const envelope = context.createGain();
     voice.type = 'sawtooth';
-    voice.frequency.setValueAtTime(390, time);
-    voice.frequency.exponentialRampToValueAtTime(670, time + 0.095);
-    voice.frequency.exponentialRampToValueAtTime(360, time + 0.34);
+    voice.frequency.setValueAtTime(390 * pitch, time);
+    voice.frequency.exponentialRampToValueAtTime(670 * pitch, time + 0.095 * length);
+    voice.frequency.exponentialRampToValueAtTime(360 * pitch, time + 0.34 * length);
     envelope.gain.setValueAtTime(0.0001, time);
-    envelope.gain.exponentialRampToValueAtTime(0.23, time + 0.07);
-    envelope.gain.exponentialRampToValueAtTime(0.0001, time + 0.37);
+    envelope.gain.exponentialRampToValueAtTime(0.23, time + 0.07 * length);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, time + 0.37 * length);
     for (const [from, to, resonance] of [[760, 430, 2], [1760, 900, 3]]) {
       const formant = context.createBiquadFilter();
       formant.type = 'bandpass';
       formant.Q.value = resonance;
       formant.frequency.setValueAtTime(from, time);
-      formant.frequency.exponentialRampToValueAtTime(to, time + 0.34);
+      formant.frequency.exponentialRampToValueAtTime(to, time + 0.34 * length);
       voice.connect(formant).connect(envelope);
     }
     envelope.connect(master);
     voice.start(time);
-    voice.stop(time + 0.38);
+    voice.stop(time + 0.38 * length);
+  }
+
+  function purr(time) {
+    if (time < purrEnds) return;
+    purrEnds = time + 1.85;
+    const rumble = context.createOscillator();
+    const pulse = context.createOscillator();
+    const depth = context.createGain();
+    const vibration = context.createGain();
+    const envelope = context.createGain();
+    rumble.type = 'triangle';
+    rumble.frequency.setValueAtTime(84, time);
+    rumble.frequency.linearRampToValueAtTime(71, purrEnds);
+    pulse.frequency.value = 23;
+    depth.gain.value = .33;
+    vibration.gain.value = .48;
+    pulse.connect(depth).connect(vibration.gain);
+    envelope.gain.setValueAtTime(0, time);
+    envelope.gain.linearRampToValueAtTime(.16, time + .2);
+    envelope.gain.linearRampToValueAtTime(.13, time + 1.15);
+    envelope.gain.linearRampToValueAtTime(0, purrEnds);
+    rumble.connect(vibration).connect(envelope).connect(master);
+    rumble.start(time);
+    pulse.start(time);
+    rumble.stop(purrEnds);
+    pulse.stop(purrEnds);
   }
 
   function playEffect(kind) {
@@ -105,8 +133,10 @@
     } else if (kind === 'details') {
       tone(76, 'triangle', now, 0.085, 0.15, master);
       tone(81, 'triangle', now + 0.05, 0.115, 0.13, master);
-    } else if (kind === 'meow') {
-      meow(now);
+    } else if (kind === 'nap') {
+      purr(now);
+    } else if (catCalls[kind]) {
+      meow(now, ...catCalls[kind]);
     } else if (kind === 'click') {
       tone(83, 'triangle', now, 0.08, 0.14, master);
     }
@@ -155,7 +185,7 @@
     if (muted) return;
     soundStarted = true;
     remember('portfolio-sound-started', 'yes');
-    const kind = control.matches('[data-pet]') ? 'meow' : control.matches('.start-button') ? 'start' : control.matches('.details, .close') ? 'details' : 'click';
+    const kind = control.dataset.pet || (control.matches('.start-button') ? 'start' : control.matches('.details, .close') ? 'details' : 'click');
     startSound(kind).catch(() => {});
   }, { capture: true });
 

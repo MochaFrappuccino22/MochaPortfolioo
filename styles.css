@@ -90,28 +90,34 @@ nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--mint); }
 .hero { position: relative; display: grid; align-items: center; isolation: isolate; min-height: 492px; border: 2px solid #353650; background: #161627; box-shadow: 5px 5px 0 #090a10; overflow: hidden; }
 .cat-pet, .scene-control { padding: 0; border: 0; border-radius: 0; background: transparent; }
 .cat-pet:focus-visible, .scene-control:focus-visible { outline: 2px dashed var(--mint); outline-offset: 3px; }
-.cat-pet.is-happy::after {
+.cat-pet.is-reacting::after {
   position: absolute;
   z-index: 1;
   left: 50%;
   bottom: calc(100% - 3px);
   transform: translateX(-50%);
-  content: '♥' / '';
-  color: #ffaac9;
+  content: var(--pet-symbol, '♥') / '';
+  color: var(--pet-color, #ffaac9);
   font: 20px/1 var(--mono);
   text-shadow: 2px 2px #29203b, -1px -1px #29203b;
   pointer-events: none;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .cat-pet.is-happy::after { animation: happy-heart 1.1s ease-out both; }
+  .companion-cat.is-reacting::after { animation: happy-heart 1.3s ease-out both; }
+  .peeking-cat.is-reacting canvas { animation: peek-duck 1s steps(2, end) both; }
 }
 @keyframes happy-heart {
   0% { transform: translate(-50%, 4px) scale(.7); }
   30% { transform: translate(-50%, -7px) scale(1.2); }
   100% { transform: translate(-50%, -16px); opacity: 0; }
 }
-.peeking-cat { position: absolute; z-index: 1; bottom: calc(100% - 7px); left: clamp(22px, 5vw, 64px); width: 80px; }
+.peeking-cat { --pet-symbol: '!'; --pet-color: var(--mint); position: absolute; z-index: 1; bottom: calc(100% - 7px); left: clamp(22px, 5vw, 64px); width: 80px; }
 .peeking-cat canvas { width: 100%; height: auto; }
+@keyframes peek-duck {
+  0%, 100% { transform: translateY(0); }
+  24% { transform: translateY(7px) scaleY(.76); }
+  60% { transform: translateY(-6px); }
+}
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: -2; }
 .hero-actors { position: absolute; inset: 0; z-index: 1; container-type: size; pointer-events: none; }
 .scene-control {
@@ -236,18 +242,24 @@ h3 { font: 700 1.2rem/1.45 var(--mono); margin: 5px 0; }
 .card-actions .details { margin-top: 0; }
 .empty { color: var(--muted); grid-column: 1 / -1; }
 
-.about { display: flex; align-items: center; gap: clamp(20px, 4vw, 38px); margin-top: 56px; padding: clamp(21px, 4vw, 36px); padding-inline-end: 14px; border: 1px solid var(--line); background: var(--panel); scroll-margin-top: 44px; }
+.about { --about-padding: clamp(21px, 4vw, 36px); display: flex; align-items: center; gap: clamp(20px, 4vw, 38px); margin-top: 56px; padding: var(--about-padding); padding-inline-end: 14px; border: 1px solid var(--line); background: var(--panel); scroll-margin-top: 44px; }
 .yarn-cat {
+  --pet-symbol: '✧';
+  --pet-color: var(--violet);
   position: relative;
   flex: none;
+  align-self: end;
   width: 96px;
   aspect-ratio: 32 / 20;
   margin-inline-start: auto;
+  margin-block-end: calc(-1 * var(--about-padding));
   background: url('assets/ui/cat-yarn.png') left center / 400% 100% no-repeat;
   image-rendering: pixelated;
 }
+.yarn-cat.is-reacting { background-position-x: 33.333%; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .yarn-cat { animation: cat-play-yarn 2.8s step-end infinite; }
+  .yarn-cat.is-reacting { animation: cat-play-yarn 700ms step-end 2; }
 }
 @keyframes cat-play-yarn {
   0%, 86%, 100% { background-position-x: left; }
@@ -375,6 +387,8 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
 }
 .loaf-cat, .nap-cat { display: none; }
 #project-dialog[data-cat="loaf"] .loaf-cat {
+  --pet-symbol: '✦';
+  --pet-color: #ffe0a2;
   display: block;
   position: absolute;
   top: -40px;
@@ -383,18 +397,26 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
   height: 40px;
   background: url('assets/ui/cat-loaf.png?v=2') left center / 200% 100% no-repeat;
   image-rendering: pixelated;
+  transform-origin: center bottom;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   #project-dialog[open][data-cat="loaf"] .loaf-cat {
     animation: loaf-idle 4.6s step-end infinite;
+  }
+  #project-dialog[open][data-cat="loaf"] .loaf-cat.is-reacting {
+    animation: loaf-stretch 1.25s ease-in-out both;
   }
 }
 @keyframes loaf-idle {
   0%, 95%, 100% { background-position-x: left; }
   90% { background-position-x: right; }
 }
+@keyframes loaf-stretch {
+  0%, 100% { transform: none; }
+  38%, 64% { transform: scale(1.18, .79); }
+}
 #project-dialog[data-cat="nap"] .project-gallery-title { display: flex; align-items: center; gap: 10px; }
-#project-dialog[data-cat="nap"] .nap-cat { --nap-width: 96px; display: block; position: relative; flex: 0 0 var(--nap-width); height: calc(var(--nap-width) * 10 / 24); }
+#project-dialog[data-cat="nap"] .nap-cat { --pet-symbol: '♪'; --pet-color: var(--violet); --nap-width: 96px; display: block; position: relative; flex: 0 0 var(--nap-width); height: calc(var(--nap-width) * 10 / 24); }
 .nap-cat::before {
   content: '';
   position: absolute;
@@ -412,9 +434,11 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
 }
 .nap-cat span:nth-child(2) { left: 81%; bottom: 70%; font-size: 8px; }
 .nap-cat span:nth-child(3) { left: 90%; bottom: 87%; font-size: 7px; }
-.nap-cat.is-happy span { visibility: hidden; }
+.nap-cat.is-reacting span { visibility: hidden; }
+.nap-cat.is-reacting::before { background-image: url('assets/ui/cat-nap-awake.png'); }
 @media screen and (prefers-reduced-motion: no-preference) {
   #project-dialog[open][data-cat="nap"] .nap-cat::before { animation: nap-breathe 2.8s ease-in-out infinite; }
+  #project-dialog[open][data-cat="nap"] .nap-cat.is-reacting::before { animation: nap-wake 3s ease-in-out both; }
   #project-dialog[open][data-cat="nap"] .nap-cat span { animation: nap-zzz 3.6s ease-out infinite; }
   #project-dialog[open][data-cat="nap"] .nap-cat span:nth-child(2) { animation-delay: -2.4s; }
   #project-dialog[open][data-cat="nap"] .nap-cat span:nth-child(3) { animation-delay: -1.2s; }
@@ -422,6 +446,12 @@ dialog #dialog-description { margin-bottom: 18px; color: var(--muted); }
 @keyframes nap-breathe {
   0%, 100% { transform: scaleY(1); }
   50% { transform: scaleY(1.09); }
+}
+@keyframes nap-wake {
+  0%, 100% { transform: none; }
+  12% { transform: translateY(-2px) scaleY(1.12); }
+  25%, 53%, 81% { transform: scaleY(1.04); }
+  39%, 67% { transform: scaleY(1.09); }
 }
 @keyframes nap-zzz {
   0% { opacity: 0; transform: translate(-6px, 5px); }
