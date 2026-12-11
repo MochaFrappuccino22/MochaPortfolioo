@@ -17,6 +17,7 @@
   let context;
   let master;
   let music;
+  let musicLevel;
   let musicTimer = null;
   let nextBeat;
   let step = 0;
@@ -103,23 +104,31 @@
   function purr(time) {
     if (time < purrEnds) return;
     purrEnds = time + 1.85;
+    musicLevel.gain.cancelScheduledValues(time);
+    musicLevel.gain.setTargetAtTime(.24, time, .045);
+    musicLevel.gain.setTargetAtTime(1, purrEnds - .18, .13);
     const rumble = context.createOscillator();
     const pulse = context.createOscillator();
+    const warmth = context.createBiquadFilter();
     const depth = context.createGain();
     const vibration = context.createGain();
     const envelope = context.createGain();
-    rumble.type = 'triangle';
-    rumble.frequency.setValueAtTime(84, time);
-    rumble.frequency.linearRampToValueAtTime(71, purrEnds);
+    rumble.type = 'sawtooth';
+    rumble.frequency.setValueAtTime(92, time);
+    rumble.frequency.linearRampToValueAtTime(85, purrEnds);
+    // Keep some upper harmonics so the purr carries through small speakers.
+    warmth.type = 'bandpass';
+    warmth.frequency.value = 365;
+    warmth.Q.value = .65;
     pulse.frequency.value = 23;
-    depth.gain.value = .33;
-    vibration.gain.value = .48;
+    depth.gain.value = .38;
+    vibration.gain.value = .58;
     pulse.connect(depth).connect(vibration.gain);
     envelope.gain.setValueAtTime(0, time);
-    envelope.gain.linearRampToValueAtTime(.16, time + .2);
-    envelope.gain.linearRampToValueAtTime(.13, time + 1.15);
+    envelope.gain.linearRampToValueAtTime(.58, time + .16);
+    envelope.gain.linearRampToValueAtTime(.45, time + 1.2);
     envelope.gain.linearRampToValueAtTime(0, purrEnds);
-    rumble.connect(vibration).connect(envelope).connect(master);
+    rumble.connect(warmth).connect(vibration).connect(envelope).connect(master);
     rumble.start(time);
     pulse.start(time);
     rumble.stop(purrEnds);
@@ -153,7 +162,8 @@
       music.type = 'lowpass';
       music.frequency.value = 1500;
       music.Q.value = 0.4;
-      music.connect(master);
+      musicLevel = context.createGain();
+      music.connect(musicLevel).connect(master);
       context.addEventListener('statechange', syncPlayback);
     }
     if (context.state !== 'running') await context.resume();
